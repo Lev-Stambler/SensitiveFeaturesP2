@@ -6,17 +6,11 @@
 
 
 = Comparing to SAEs <sec:comp>
-We now provide some more empirical evidence for our method's efficacy.
-Though we do not yet have a full evaluation suite as in Refs.~@paulo2024automatically @mueller2025mib for the effectiveness of our method.
-First, we will explore how the primary existing method, sparse auto-encoders, find features which are highly intervening.
-Then, we use a simple faithfulness test to evaluate the interpretability of the features we find.
+We compare our method to SAEs. Full evaluation suites @paulo2024automatically @mueller2025mib are left for future work.
 
 == Relation to Sparse Auto-Encoders
-SAEs use the linear representation hypothesis to model the activation stream; meanwhile, our method assumes that features are "relatively" important based on norms and thus are calculated via cosine similarity to the activation stream.
-Surprisingly though, we still find that features discovered by SAEs have high sensitivity scores when compared to random features!
-//Still, we find that the features discovered by SAEs have a high treatment score when using our $MICS$ mixing function.
-Specifically, we compute the treatment score of 100 SAE features for the Pythia-70M-model and compare it to the treatment score of 100 random features.
-As we can see in #ref(<fig:sae-intervention>), the SAE features have a higher intervention score as compared to random features across all $5$ different layers of the Pythia-70M model.
+Despite using different hypotheses (linear vs. relative norm), SAE features achieve high sensitivity scores under our metric.
+We compare 100 SAE features to 100 random features on Pythia-70M. As #ref(<fig:sae-intervention>) shows, SAE features consistently outscore random features across all layers.
 
 #let table_res = json("../figs/SAE_stats.json")
 #let fmt(num, decimals: 3) = oxifmt.strfmt("{:." + str(decimals) + "}", num)
@@ -80,24 +74,14 @@ As we can see in #ref(<fig:sae-intervention>), the SAE features have a higher in
 #if true {
   [
     == Simple Faithfulness Test <sec:faith>
-    To get a preliminary evaluation of the effectiveness of our discovered features, we perform a very simple and coarse faithfulness test.
-    Mainly, we look at feature scores on highly sensitive vectors and use OpenAI's #LabelModel to automatically generate explanations for these vectors (see #ref(<subsec:explainprompt>) for the prompt which we use to generate explanations).
-    Then, we run an automated faithfulness test to see if the features are indeed interpretable #footnote[For more details on the faithfulness test, see #ref(<subsec:faithprompt>).].
-    The faithfulness test proceeds as follows:
-    + Takes in the explanation generated.
-    + Generates 50 sequences which should have the feature present (the matching sequence).
-    + Generates 50 unrelated sequences which should not have the feature (the non-matching sequence).
-    + Checks if the feature is present in the matching sequences and not present in the non-matching sequences. Compute an accuracy based on this check.
+    We evaluate interpretability using an automated faithfulness test (prompts in #ref(<subsec:explainprompt>) and #ref(<subsec:faithprompt>)):
+    + Use #LabelModel to generate explanations for high-sensitivity features.
+    + Generate 50 sequences matching the explanation and 50 non-matching sequences.
+    + Check if the feature activates on matching but not non-matching sequences.
 
-    For our discovered vectors, we will say that a feature is present in a sequence if the cosine similarity between the feature and the sequence's activation stream is above a cutoff threshold, $epsThresh$ for that feature #footnote[
-      We determine $epsThresh$ via simple optimization to maximize the faithfulness score.
-    ].
-    For SAEs, we say that a feature is present if the feature has non-zero activation in the SAE.
+    A feature is present if cosine similarity exceeds threshold $epsThresh$ (optimized per feature); for SAEs, presence means non-zero activation.
 
-    Note that our faithfulness test is not perfect, as it relies on #LabelModel's ability to generate explanations.
-    Moreover, our test does not target a feature being present in a specific token but rather checks if the feature is present in the sequence as a whole, which is a limitation of our method.
-    //In the case of the SAE features, our faithfulness test is the same except that we use the scores from the SAE feature discovery and do not include the cutoff threshold.
-    We provide a comparison of the faithfulness scores of our discovered features to that of the SAE features in #ref(<fig:faithfulness>).
+    Results in #ref(<fig:faithfulness>). Note: this test is imperfect—it relies on LLM-generated explanations and checks sequence-level rather than token-level activation.
 
 
 

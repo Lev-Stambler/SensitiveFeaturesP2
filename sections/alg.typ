@@ -10,23 +10,13 @@
 
 
 = How to Find Features <sec:alg>
-To find a single feature with high sensitivity score, we will use a simple gradient ascent algorithm.
-To constrain our features to the unit sphere, we use a norm penalty, with constant $epsNorm$.
-So, we randomly initialize $s_0 <- RR$ with $||s_0|| = 1$, and then set $s_(i + 1) = s_i = gamma nabla_s_i J(s_i)$ for
+We use gradient ascent to find features with high sensitivity scores, with a norm penalty $epsNorm$ to stay on the unit sphere:
 $
-  J(s_i) = [1 - epsNorm dot (||s_i|| - 1)^2] dot TS(s_i)
+  J(s) = [1 - epsNorm dot (||s|| - 1)^2] dot TS(s)
 $
-with $TS(s_i)$ being computed over a minibatch of examples and $gamma$ being a small step size #footnote[
-  Within our implementation, we use the AdamW optimizer to perform the gradient ascent rather than the above mentioned stochastic gradient descent approach, as it worked better in practice.
-].
-//where $TS(s)$ is the treatment score of the vector $s$ computed over a minibatch of examples.
-We iterate this approach until convergence, or until we reach a maximum number of iterations.
+We use AdamW and iterate until convergence.
 
-We extend to finding multiple features by using a similar approach, but with an additional penalty for similarity to previously found features.
-Specifically, we will keep a set of found features, $S$, and for each new feature $s$, we will compute its objective by adding in a similarity penalty to the objective function.
-Specifically, we settle on penalizing via the cosine similarity between the new feature and the old features.
-We find that using a "softmaxed" version of the cosine similarities works well.
-In more detail, we find multiple features as follows:
+To find multiple features, we add a similarity penalty to previously found features $S$:
 - Start with an empty set of features $S = emptyset$.
 - For each new feature we:
   - Start with a random vector $s$ with norm $1$

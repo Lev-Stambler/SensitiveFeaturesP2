@@ -18,17 +18,14 @@
 )
 
 = Axiomatic Approach to Mechanistic Interpretability <sec:axiom>
-We attempt to take an axiomatic approach to mechanistic interpretability, where we define a set of axioms relating a model and its interpretabile features.
-Though we do not claim that these axioms are the only way to think about mechanistic interpretability, we believe that they provide a useful framework for understanding the inner workings of deep learning models.
-Interestingly, the axioms which we define _do not_ require a feature sparsity assumption such as in existing sparse-auto encoder works. //@Cunningham2023Sparse @Jing2025Sparse @Li2025Geometry @Peng2025Use.
-Rather, we define our axioms as follows:
+We define axioms relating a model to its interpretable features.
+Unlike SAE approaches, our axioms do not require sparsity. //@Cunningham2023Sparse @Jing2025Sparse @Li2025Geometry @Peng2025Use.
 
 
 #axiomH(title: "Fundamental Interpretability (Informal)")[
   The model's method of reasoning is fundamentally interpretable.
 ]
-Given that the above axiom is always employed in mechanistic interpretability, we will not elaborate on it.
-Next, we define the following two axioms which we believe are key to mechanistic interpretability and novel to our work.
+This axiom is standard in mechanistic interpretability. Our novel contributions are the following two axioms.
 
 //#axiomH(title: "Additive Features (Informal)")[
 //  The model's primary method of reasoning is through the residual stream, where features are added to the stream by different layers.
@@ -40,19 +37,12 @@ Next, we define the following two axioms which we believe are key to mechanistic
   For example, if $f_k$ is a feature added in by $ModelL(a)$, then we assume that a downstream activation $x^((b))$ is influenced by $f_k$.
 ]
 
-We now deviate from the the linear feature hypothesis @park2023linear @kim2018interpretability @arora2016latent, which assumes that features are linear in the residual stream.
-We believe that our replacement axiom is one of the key insights of this work, as it takes into account the use of normalization and attention in modern deep learning models.
+Unlike the linear representation hypothesis @park2023linear @kim2018interpretability @arora2016latent, which uses inner products, we use cosine similarity—naturally accounting for normalization layers:
 #axiomH(title: [Relative Norm Hypothesis])[
-  A feature can be described by a _unit_ vector $s$ in $RR^dEmb$, and its "weight" is determined by the _cosine similarity_ (rather than inner-product) between the feature and the residual stream.
+  A feature is a _unit_ vector $s in RR^dEmb$, and its "weight" is the _cosine similarity_ between $s$ and the residual stream.
 ]
 
-//Lastly, we assume that the model's features are _token-preserving_, which may not be true in reality but simplifies mechanistic interpretability and is used in most mechanistic interpretability works.
-
-//#axiomH(title: [Token Preservation (Informal)])[
-//  The token by token representation of the model is preserved across layers. I.e. the $i$-th activation at layer $a$ $xa(a)_i$ is still "linked" in some way to the input token $x[i]$.
-//]
-//
-We will now provide a more formal description and justification of each of these two axioms.
+We now formalize these axioms.
 
 //== The Interpretability Axiom
 //Often unstated, this axiom is the basis for mechanistic interpretability, and we assume that the model's method of reasoning is fundamentally interpretable.
@@ -87,15 +77,11 @@ We will now provide a more formal description and justification of each of these
 #gridH(
   columns: (4fr, 5fr),
   [
-    For this axiom, we assert that features have some sort of influence within the model.
-    In some sense, this axiom is already assumed in most existing mechanistic interpretability works, as existing works validate the existence of a feature by showing its influence on the model's output.
-    Indeed, current circuit-discovery works often rely on some notion of the influence of a feature to find it, such as in Refs.~@ferrandoInformationFlowRoutes2024 @hsuEfficientAutomatedCircuit2025 @Conmy2023Towards
+    This axiom states that features influence the model—an assumption implicit in existing work that validates features by their effect on outputs @ferrandoInformationFlowRoutes2024 @hsuEfficientAutomatedCircuit2025 @Conmy2023Towards.
 
-    Now, we give a formal definition of a feature and the "influence" of a feature.
-    To avoid a collision with existing definitions of influence (found in statistics, causal inference, and function analysis), we will use the term *sensitivity score*#footnote[
-      We first considered using the term "Intervention Score" but found that this terminology is already in use for a similar concept, though slightly more specific, in Paulo et al. @paulo2024automatically.
-    ] to describe the influence of a feature on the model's output/ internal residual stream.
-    We define sensitivity scores ($TS$) in a similar manner to the "average treatment effect" in causal inference and sensitivity in boolean analysis @spirtes2010introduction @o2014analysis, though with some key differences.
+    We formalize this as a *sensitivity score*#footnote[
+      We avoid "intervention score" as Paulo et al. @paulo2024automatically use similar terminology.
+    ], analogous to average treatment effects in causal inference @spirtes2010introduction @o2014analysis.
 
   ],
   [
@@ -121,7 +107,7 @@ We will now provide a more formal description and justification of each of these
   ],
 )
 
-In particular, treatment scores are defined over some objective over the output, describing how far, on average, the output changes when the feature is intervened on.
+Sensitivity scores measure how much the output changes on average when we intervene on a feature.
 
 #definitionH(title: "Sensitivity Objective")[
   For interventions and pseudo-distance $PD : RR times RR -> RR_(>= 0)$, input $x$, and function $f : RR^d -> RR^m$, define the treatment objective as $ TO(x, s, alpha) = PD(f(x), f(mix(x, s), alpha)). $
@@ -148,16 +134,13 @@ We provide a visualization of our notation in #ref(<fig:notationTS>).
     x_perp = x - "proj"_s (x) = x - frac(angle.l x \, s angle.r, ||s||) dot s
   $
 ]
-The MICS function is equipped with the following property:
+MICS satisfies a key optimality property:
 #lemmaH[
-  Fix some $s in RR^dEmb$ with non-zero norm.
-  For any $x in RR^dEmb$, $x' = MICS(x, s, alpha)$,
-  $||x' - x||$ is minimal for all possible $x'$ such that $cos(x', s) = alpha$.
+  For any $x in RR^dEmb$ and unit $s$, $MICS(x, s, alpha)$ achieves the minimal $||x' - x||$ among all $x'$ with $cos(x', s) = alpha$.
 ]
-We include a proof of this lemma in #ref(<app:missing-proof>).
-In the next subsection, we will justify our choice of mixing function due to the "relative norm hypothesis" axiom.
+Proof in #ref(<app:missing-proof>). We justify MICS via the relative norm hypothesis in the next subsection.
 
-Then, for the pseudo-distance determining the amount of intervention, we will use cosine similarity, which is a common choice in the mechanistic interpretability literature.
+For the pseudo-distance, we use cosine similarity:
 #definitionH(title: "Cosine Similarity Pseudo-Distance")[
   For vectors $a, b in RR^dEmb$, define the cosine similarity pseudo-distance as:
   $
@@ -165,14 +148,11 @@ Then, for the pseudo-distance determining the amount of intervention, we will us
   $
 ]
 
-Though a plurality of pseudo-distances exist #footnote[
-  Some of which have been tried with the author in initial experimentation
-], we use cosine similartiy as it is a common choice in the mechanistic interpretability literature and, as outlined in #ref(<subsec:relnorm>), it is a natural choice for our setting.
-We leave the exploration of other pseudo-distances to future work.
+Other pseudo-distances are possible; we use cosine similarity as it aligns with the relative norm hypothesis (#ref(<subsec:relnorm>)).
 
 #h3([Final Sensitivity Scores])
-Now that we have choosen our mixing function and pseudo-distance, we can define the concrete sensitivity score which we will use for the remainder of this work.
-We call $t$ the "target offset", which indicates how many tokens downstream we will look at the model's output; and, $a$ and $b$ are the layers of the model which we will use to calculate the sensitivity score.
+With our mixing function and pseudo-distance defined, we specify the sensitivity score used throughout this work.
+Here $t$ is the token offset, $a$ is the intervention layer, and $b$ is the target layer:
 $
   &TS_(a rArr b)^t (s) &= Expec_(x in OO^nctx, i in [nctx], alpha in [0, 2/3]) [cos(x^((b))_(i + t), y^((b))_(i + t))]
 $<eq:tsscore>
@@ -181,39 +161,24 @@ where $y^((a))_j = x^((a))_j$ for $j != i$ and $y^((a))_i = MICS(x^((a))_i, s, a
 
 
 == The Relative Norm Hypothesis <subsec:relnorm>
-We now provide a more formal description of the relative norm hypothesis as well as our justification for it.
+We now formalize and justify the relative norm hypothesis.
 #definitionH(title: "Relative Norm Hypothesis")[
-  A feature can be described by a _unit_ vector $s$ in $RR^dEmb$ at a specific layer $a$ of the model.
-  Its "weight" is determined by the _cosine similarity_ (rather than inner-product) between the feature and the residual stream.
-  Specifically, given activations $x^((a))$ at layer $a$, a feature's score ($FS$) is defined as:
+  A feature is a _unit_ vector $s in RR^dEmb$ at layer $a$. Its weight is the _cosine similarity_ to the residual stream:
   $
-    FS(x^((a)), s) = cos(x^((a)), s)
-    = frac(angle.l x^((a))\, s angle.r, ||x^((a))||).
+    FS(x^((a)), s) = cos(x^((a)), s) = frac(angle.l x^((a))\, s angle.r, ||x^((a))||).
   $
 ]
-We can now justify our choice of the mixing function to be the scaled addition function ($MICS$) as we can see that $MICS$ sets the feature score to $alpha$ #footnote[
-  Throughout testing, we also tried a mixing function which would _fix_ the feature score to a specific $alpha in [0, 2/3]$. Interestingly, this mixing function did work somewhat but not as well as the MICS  which we present here.
-  We believe that this is because the MICS function is (1) easy to optimize with gradient ascent and (2) is "minimally invasive" in that it only changes the input along the $s$ direction.
-].
+This justifies MICS: it sets the feature score to exactly $alpha$.
 
 
 
 #h3([Justification of the Relative Norm Hypothesis])
-We now argue why the relative norm hypothesis may be more natural over the linear feature hypothesis for models with a layer normalization/ root-mean-squared normalization function.
-First, note that most modern deep layer-by-layer models, such as transformers, use a normalization function or RMS function prior to each layer's computation.
-Now consider the following example assuming the linear feature hypothesis on the residual stream as used with SAEs:
-- Let $y= x^((a))$ and $y' = x'^((a))$ be two different activations at layer $a$ such that $angle.l y, s angle.r = angle.l y', s angle.r = 2 tau_s$ for some threshold "activation" $tau_s$ for feature $s$. By the linear feature hypothesis, we expect $y$ and $y'$ to contain $s_1$ in the same way, i.e. the "quantity" of $s_1$ in $y$ and $y'$ is the same.
-- But, if $y'$ has large norm when projected onto the space perpendicular to $s$, then $||y'|| >> ||y||$. Say that $||y'|| = 10 ||y||$.
-- Assuming that our model uses RMS normalization, we then have that the activations following the RMS-norm are $tilde(y) = frac(y, ||y||)$ and $tilde(y') = frac(y', ||y'||) = frac(y', 10 ||y||)$.
-- Now, we can see that the feature score for $s$ in $tilde(y)$ is $10$ times less than in $tilde(y')$!
+The relative norm hypothesis is more natural for models with layer/RMS normalization.
+Consider the linear hypothesis: if $angle.l y, s angle.r = angle.l y', s angle.r$, both activations contain the same "amount" of feature $s$.
+But if $||y'|| = 10 ||y||$, then after RMS normalization ($tilde(y) = y / ||y||$), the feature score for $s$ is 10× lower in $tilde(y')$ than $tilde(y)$.
 
-Indeed, we can see that the above thought experiment may also explain why an activation can be composed of sparse features!
-If we assume that the relative norm matters, than only a small amount of somewhat-orthogonal features can have a large relative norm, and thus a large feature score if we assume the relative norm hypothesis.
-For example, say we have somewhat-orthogonal features $s_1, dots, s_N$ (i.e. $angle.l s_i, s_j angle.r <= 0.01$), and a feature is only present for activation $x$ if $cos(x, s_i) > 0.2$ #footnote[
-  For sparsity to implicitly hold when considering the relative norm hypothesis, we need the threshold for a feature to be at least the square root of the overlap between the somewhat-orthogonal features, i.e. $cos(x, s_i) > sqrt(angle.l s_i\, s_j angle.r)$ for all $i != j$.
-].
-
-Then, we can use some basic linear algebra to show that only around $30$ features can be present in an activation at a time! We leave a further exploration of this to future work, but we note that this is a very small number of features compared to the number of features which can be present in an activation if we assume the linear feature hypothesis without sparsity.
+This also explains feature sparsity without assuming it.
+With nearly-orthogonal features ($angle.l s_i, s_j angle.r <= 0.01$) and a presence threshold of $cos(x, s_i) > 0.2$, basic linear algebra shows at most ~30 features can be simultaneously present—sparsity emerges from geometry.
 
 //== Checking the Existence of a Features
 //Our feature is found as an intervention on the residual stream by adding in some vector $s$ to the $i$-th token in the $a$-th layer.

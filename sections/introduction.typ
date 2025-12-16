@@ -4,42 +4,29 @@
 
 
 = Introduction
-Mechanistic Interpretability is a rapidly growing field which aims to understand the inner workings of massive deep learning models--now pervasive in human life.
-The field has seen a variety of approaches emerge, from circuit analysis to sparse auto-encoders, each with its own strengths and weaknesses @Gao2024Scaling @bereska2024mechanistic @cunningham2023sparse @conmy2023towards.
+Mechanistic interpretability aims to understand the inner workings of deep learning models @Gao2024Scaling @bereska2024mechanistic @cunningham2023sparse @conmy2023towards.
+Two main approaches have emerged: circuit analysis and sparse autoencoders.
 
-Circuit analysis, @hsuEfficientAutomatedCircuit2025 @lieberumDoesCircuitAnalysis2023a @geigerCausalAbstractionTheoretical2025, has been a popular approach to understanding the inner workings of large language models (LLMs).
-Specifically, it aims to identify and analyze the circuits that underlie the model's behavior for _a given task_.
-However, this approach does not aim to provide a "global" understanding of the model, as the aim is to understand the model's behavior for a specific task, rather than the model's overall structure #footnote[
-  No matter how well a circuit is understood for a given input, it does not necessarily provide insight into the model's overall structure or how it processes other inputs.
-].
+Circuit analysis @hsuEfficientAutomatedCircuit2025 @lieberumDoesCircuitAnalysis2023a @geigerCausalAbstractionTheoretical2025 identifies computational circuits underlying specific behaviors, but provides task-specific rather than global understanding of the model.
 
-On the other hand, sparse auto-encoders (SAEs) @ranzato2007sparse @ng2011sparse @cunningham2023sparse, have been used to discover features in the model's activations that are useful for a variety of tasks.
-Though showing promise, these methods have several limitations.
-Specifically, they require a sparsity assumption, which is not always valid, and they can be finicky and ad-hoc, with new and more complex techniques such as transcoders and feature splitting.
-Moreover, we note that these methods do not provide a formal insight into the underlying model, as they are based on heuristics and more deep-learning techniques!
-Also, as pointed out by Peng et al. @Peng2025Use, SAEs tend to underperform when acting on known concepts, suggesting that they may not be a universal solution for mechanistic interpretability.
+Sparse autoencoders (SAEs) @ranzato2007sparse @ng2011sparse @cunningham2023sparse discover features in model activations.
+However, they require a sparsity assumption that may not hold, involve ad-hoc techniques (transcoders, feature splitting), and as Peng et al. @Peng2025Use show, underperform on known concepts.
 // See https://transformer-circuits.pub/2025/attribution-graphs/methods.html#limitations-abstraction-level
 
 
 == Our Contributions
-In this work, we propose a new approach to global feature discovery for large language models, based on interventions, aiming to unify the strengths of circuit analysis and sparse auto-encoders.
-We define a new metric, the _sensitivity score_, which quantifies the degree to which a feature changes the model's output when intervened upon.
+We propose an intervention-based approach to feature discovery with a new metric: the _sensitivity score_, which measures how much a feature changes downstream activations.
 
-We then provide a somewhat rigorous statement of our assumptions, and show how these assumptions naturally lead to a simple algorithm for discovering features with high intervention scores.
-Though most of our assumptions are not new, we believe that our formal statement of these assumptions is novel and provides a solid foundation for future work in mechanistic interpretability.
-Our (non-trivial) assumptions are as follows:
+Our key assumptions are:
++ _Sensitivity axiom_: Features influence the model's internal activations in a predictable way.
++ _Relative norm hypothesis_: Feature presence is measured by cosine similarity to activations.
 
-+ Some measure of "sensitivity" characterizes each feature: i.e. a varying a feature's value will change the model's internal activations or output in a predictable way
-+ The presence of a feature, represented as a vector $s$, can be quantified by the cosine similarity between the feature and the model's internal activations.
+The second assumption differs from the linear representation hypothesis @park2023linear @kim2018interpretability @arora2016latent @cunningham2023sparse, which uses inner products.
+Cosine similarity naturally accounts for layer normalization in modern architectures.
 
-We note that the second axiom is _distinctly not the linear representation hypothesis_ (as in @park2023linear @kim2018interpretability @arora2016latent @cunningham2023sparse), which assumes that features can be represented as linear functionals on the model's activation stream.
-Instead, we assume that features are "relatively" important based on norms and thus are calculated via cosine similarity to the activation stream.
+We derive a gradient-based algorithm for finding high-sensitivity features and evaluate on Pythia-70M @biderman2023pythia @cunningham2023sparse.
 
-Next, we provide a heuristic algorithm, based on gradient descent, for discovering features with high intervention scores, justifying our algorithmic choices from our assumptions.
-Lastly, we show that our algorithm is able to discover features with high sensitivity scores, and that these features are interpretable.
-We focus on the Pythia 70 million parameter model as in Cunningham et al.'s work @biderman2023pythia @cunningham2023sparse.
-
-The rest of this paper is organized as follows: #ref(<sec:prelims>) introduces notation for layer-wise language models. #ref(<sec:axiom>) presents our axiomatic framework. #ref(<sec:alg>) describes our feature discovery algorithm. #ref(<sec:found>) evaluates our method on Pythia-70M, and #ref(<sec:comp>) compares to SAEs.
+The paper proceeds as follows: #ref(<sec:prelims>) introduces notation. #ref(<sec:axiom>) presents our axiomatic framework. #ref(<sec:alg>) describes the algorithm. #ref(<sec:found>) evaluates on Pythia-70M. #ref(<sec:comp>) compares to SAEs.
 
 //In #ref(<sec:prelims>), we go over some basic notation and preliminaries in defining "layer-by-layer" language models (a super-set of transformers).
 //In #ref(<sec:axiom>), we provide our axiomatic description of mechanistic interpretability as well as how we define "interpretable" vectors.
@@ -52,24 +39,13 @@ The rest of this paper is organized as follows: #ref(<sec:prelims>) introduces n
 
 
 == Limitations
-Our method is still in its nascent stages of development and has several important limitations.
+_Scale:_ We evaluate only on Pythia-70M. Feature discovery is sequential (vs. parallel for SAEs), limiting scale comparisons. The similarity penalties in our sequential approach may introduce order-dependent biases.
 
-_Scale and Computational Constraints:_ We only evaluate on Pythia-70M due to computational limitations.
-More critically, our feature discovery is sequential as compared to SAEs which can discover thousands in parallel, limiting comprehensive comparisons at scale#footnote[
-  In part, this is due to the authors' computational resources, as we believe that our method can be parallelized to discover features in parallel, but we have not yet implemented this.
-].
-Moreover, our sequential approach uses "similarity penalties" which may create order-dependent biases and miss important feature interactions. 
+_Negative features:_ Some discovered features are "removal" directions, interpretable only when negated (Section 5.1). Testing both directions doubles cost and suggests our formulation is incomplete.
 
-_The Negative Feature Problem:_ As discussed in Section 5.1, some of our discovered features are actually "feature removal" directions that become interpretable only when negated.
-While we currently test both directions (positive and negated), this doubles computational cost and suggests our formulation misses something fundamental about how features are encoded in activation space.
+_Evaluation:_ Hyperparameters like $alpha in [0, 2/3]$ are empirically chosen. Our faithfulness test uses LLM-generated cases, introducing potential circularity.
 
-_Theoretical and Evaluation Gaps:_ Our hyperparameter choices (e.g., $alpha in [0, 2/3]$) are empirically rather than theoretically motivated.
-Our faithfulness evaluation using GPT-4o-mini generated test cases introduces potential circularity, and we lack systematic methods for determining feature activation thresholds.
-
-_Practical Deployment:_ Unlike SAEs, our method doesn't provide a drop-in replacement for model activations, limiting applications like model steering or activation patching.
-We haven't demonstrated utility for downstream tasks or behavior modification.
-
-Despite these limitations, our approach offers valuable insights into alternatives to the linear representation hypothesis and demonstrates viable intervention-based feature discovery. We view addressing these limitations as important future work rather than fundamental barriers.
+_Deployment:_ Unlike SAEs, our method doesn't provide drop-in replacements for activations, limiting applications like steering or patching.
 
 
 //Our method is still in its early stages of development and has many limitations in its current form.

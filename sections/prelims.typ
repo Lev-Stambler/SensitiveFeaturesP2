@@ -3,10 +3,8 @@
 
 
 = Preliminaries and Notation <sec:prelims>
-We will introduce some notation and preliminary concepts that will be used throughout the paper.
-We note that our notation is inspired by that of Elhage et al. @elhage2021mathematical, and we will use similar notation for the most part, though with some modifications to suit our needs.
-Primarily, we will abstract the notation of transformers to a "layer-wise language model", a more general model type that subsumes transformers and other architectures such as diffusion models.
-We choose this abstraction for its simplicity and generality as we can avoid specifying any specifics about the model's architecture beyond the fact that it is layer-wise and has a residual stream.
+We introduce notation following Elhage et al. @elhage2021mathematical, abstracting transformers to "layer-wise language models"—a general class that includes transformers and diffusion models.
+This abstraction requires only that the model is layer-wise with a residual stream.
 
 
 == Layer-wise Language Model

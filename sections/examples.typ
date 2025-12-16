@@ -9,24 +9,15 @@
 
 
 = Evaluating our Method <sec:found>
-In this section, we will provide an exploration of the features we found for the Pythia-70M deduped model @biderman2023pythia.
-We will vary the intervening layer, target layer, and token offset.
-Recall that formally, for a model with $L$ layers, $nctx$ context length, token offset $t$, and intervention $s$,
-we will set our objective to that of Equation #ref(<eq:tsscore>).
-We also explore an unintended consequence of our feature discovery algorithm in #ref(<subsec:remove-feature>), where it discovers features which _remove_ a feature from the model rather than discover a feature.
-For concrete details and parameters for our feature discovery algorithm see #ref(<sec:pythia-params>).
+We evaluate on Pythia-70M @biderman2023pythia, varying the intervention layer, target layer, and token offset per Equation #ref(<eq:tsscore>).
+Section #ref(<subsec:remove-feature>) discusses an unexpected behavior where the algorithm finds "feature removal" directions.
+See #ref(<sec:pythia-params>) for hyperparameters.
 
-== Unintended Consequence: Removing Feature <subsec:remove-feature>
-From experimentation, we find that our feature algorithm has an unintended consequence: it discovers directions $arr(s)$ which _remove_ a feature from the model when used with the $MICS$ function.
-Specifically, recall that we optimize for $arr(s)$ to maximize the sensitivity relative to adding in $MICS$ where $y = MICS(arr(x), arr(s), alpha)$ sets $cos(y, arr(s)) = alpha$.
-So, if say the feature $arr(s)$ is represented by a vector $-arr(s)$, then $arr(y) = MICS(arr(x), arr(s), alpha)$ will _remove_ the feature $arr(s)$ from the $y$.
-Thus, our sensitivity score $TS_(a rArr b)^t (s)$ may still be high as we are still varying a feature via our mixing function but now the feature is $- arr(s)$ instead of $arr(s)$ as we would expect.
+== Unintended Consequence: Removing Features <subsec:remove-feature>
+Our algorithm sometimes finds directions $arr(s)$ that _remove_ rather than add a feature.
+Since MICS sets $cos(y, arr(s)) = alpha$, if the true feature is $-arr(s)$, applying $MICS(arr(x), arr(s), alpha)$ removes that feature—yet still achieves high sensitivity.
 
-We overcome this issue by simply testing both #footnote[
-  We view this as a temporary solution, and we plan to explore this issue further in future work.
-]
-discovered features $arr(s)$ and $-arr(s)$.
-We call $arr(s)$ the "positive" feature and $-arr(s)$ the "negative" feature.
+We handle this by testing both $arr(s)$ and $-arr(s)$, calling them "positive" and "negative" features respectively.
 
 #let highlighted(x) = box(fill: yellow, text(fill: red, x))
 
@@ -46,18 +37,14 @@ We call $arr(s)$ the "positive" feature and $-arr(s)$ the "negative" feature.
       
   ]),
   caption: [
-    In the first image, our feature seems to be "weakly" interpretable, it fires in the beginning of a sentence but not clearly on a specific concept.
-    In the second image, we negate the feature direction and discover that it is indeed interpretable as it fires on dashes between words.
-    We highlight the feature token.
+    The positive feature fires at sentence beginnings (weakly interpretable). The negated feature fires on inter-word dashes (clearly interpretable). Feature tokens highlighted.
   ]
 )
 
 
-== Example of Selected Features
-We now present some of the features we discovered using our feature discovery algorithm.
-We hand curate the included features: we include all discovered features in an online-interactive demonstration at#TODO([Reference online source!]).
-Due to the author's resource constraints, we only discover 10 features for each configuration, and then manually select the most interesting features to present here.
-We stress that relative to existing sparse auto-encoder works, we only select the most interesting features out of a handful of features (10 positive and 10 negative per setting of $a, b, t$) rather than out of thousands or even millions of features.
+== Selected Features
+We present hand-curated features (full results at #TODO([Reference online source!])).
+Due to compute constraints, we discover 10 features per configuration (vs. thousands for SAEs) and select the most interpretable.
 
 
 
