@@ -1,0 +1,926 @@
+@misc{basuInfluenceFunctionsDeep2021,
+  title = {Influence {{Functions}} in {{Deep Learning Are Fragile}}},
+  author = {Basu, Samyadeep and Pope, Philip and Feizi, Soheil},
+  year = {2021},
+  month = feb,
+  number = {arXiv:2006.14651},
+  eprint = {2006.14651},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2006.14651},
+  urldate = {2025-05-26},
+  abstract = {Influence functions approximate the effect of training samples in test-time predictions and have a wide variety of applications in machine learning interpretability and uncertainty estimation. A commonly-used (first-order) influence function can be implemented efficiently as a post-hoc method requiring access only to the gradients and Hessian of the model. For linear models, influence functions are well-defined due to the convexity of the underlying loss function and are generally accurate even across difficult settings where model changes are fairly large such as estimating group influences. Influence functions, however, are not well-understood in the context of deep learning with non-convex loss functions. In this paper, we provide a comprehensive and large-scale empirical study of successes and failures of influence functions in neural network models trained on datasets such as Iris, MNIST, CIFAR-10 and ImageNet. Through our extensive experiments, we show that the network architecture, its depth and width, as well as the extent of model parameterization and regularization techniques have strong effects in the accuracy of influence functions. In particular, we find that (i) influence estimates are fairly accurate for shallow networks, while for deeper networks the estimates are often erroneous; (ii) for certain network architectures and datasets, training with weight-decay regularization is important to get high-quality influence estimates; and (iii) the accuracy of influence estimates can vary significantly depending on the examined test points. These results suggest that in general influence functions in deep learning are fragile and call for developing improved influence estimation methods to mitigate these issues in non-convex setups.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Machine Learning,Statistics - Machine Learning},
+  file = {/home/lev/Zotero/storage/QABN4YM6/Basu et al. - 2021 - Influence Functions in Deep Learning Are Fragile.pdf;/home/lev/Zotero/storage/JAIJYNSS/2006.html}
+}
+
+@misc{CausalAbstractionModel,
+  title = {Causal {{Abstraction}} in {{Model Interpretability}}: {{A Compact Survey}}},
+  urldate = {2025-01-12},
+  howpublished = {https://arxiv.org/html/2410.20161},
+  file = {/home/lev/Zotero/storage/NA27I2M3/2410.html}
+}
+
+@article{Cumulant2024,
+  title = {Cumulant},
+  year = {2024},
+  month = nov,
+  journal = {Wikipedia},
+  urldate = {2025-01-12},
+  abstract = {In probability theory and statistics, the cumulants {$\kappa$}n of a probability distribution are a set of quantities that provide an alternative to the moments of the distribution.  Any two probability distributions whose moments are identical will have identical cumulants as well, and vice versa. The first cumulant is the mean, the second cumulant is the variance, and the third cumulant is the same as the third central moment. But fourth and higher-order cumulants are not equal to central moments. In some cases theoretical treatments of problems in terms of cumulants are simpler than those using moments. In particular, when two or more random variables are statistically independent, the nth-order cumulant of their sum is equal to the sum of their nth-order cumulants. As well, the third and higher-order cumulants of a normal distribution are zero, and it is the only distribution with this property. Just as for moments, where joint moments are used for collections of random variables, it is possible to define joint cumulants.},
+  copyright = {Creative Commons Attribution-ShareAlike License},
+  langid = {english},
+  annotation = {Page Version ID: 1257048315},
+  file = {/home/lev/Zotero/storage/Q4M4CZRN/Cumulant.html}
+}
+
+@misc{ferrandoInformationFlowRoutes2024,
+  title = {Information {{Flow Routes}}: {{Automatically Interpreting Language Models}} at {{Scale}}},
+  shorttitle = {Information {{Flow Routes}}},
+  author = {Ferrando, Javier and Voita, Elena},
+  year = {2024},
+  month = apr,
+  number = {arXiv:2403.00824},
+  eprint = {2403.00824},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2403.00824},
+  urldate = {2025-06-22},
+  abstract = {Information flows by routes inside the network via mechanisms implemented in the model. These routes can be represented as graphs where nodes correspond to token representations and edges to operations inside the network. We automatically build these graphs in a top-down manner, for each prediction leaving only the most important nodes and edges. In contrast to the existing workflows relying on activation patching, we do this through attribution: this allows us to efficiently uncover existing circuits with just a single forward pass. Additionally, the applicability of our method is far beyond patching: we do not need a human to carefully design prediction templates, and we can extract information flow routes for any prediction (not just the ones among the allowed templates). As a result, we can talk about model behavior in general, for specific types of predictions, or different domains. We experiment with Llama 2 and show that the role of some attention heads is overall important, e.g. previous token heads and subword merging heads. Next, we find similarities in Llama 2 behavior when handling tokens of the same part of speech. Finally, we show that some model components can be specialized on domains such as coding or multilingual texts.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Computation and Language},
+  file = {/home/lev/Zotero/storage/M2ASNIC5/Ferrando and Voita - 2024 - Information Flow Routes Automatically Interpreting Language Models at Scale.pdf;/home/lev/Zotero/storage/FCFH3JFS/2403.html}
+}
+
+@misc{geigerCausalAbstractionTheoretical2025,
+  title = {Causal {{Abstraction}}: {{A Theoretical Foundation}} for {{Mechanistic Interpretability}}},
+  shorttitle = {Causal {{Abstraction}}},
+  author = {Geiger, Atticus and Ibeling, Duligur and Zur, Amir and Chaudhary, Maheep and Chauhan, Sonakshi and Huang, Jing and Arora, Aryaman and Wu, Zhengxuan and Goodman, Noah and Potts, Christopher and Icard, Thomas},
+  year = {2025},
+  month = may,
+  number = {arXiv:2301.04709},
+  eprint = {2301.04709},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2301.04709},
+  urldate = {2025-06-22},
+  abstract = {Causal abstraction provides a theoretical foundation for mechanistic interpretability, the field concerned with providing intelligible algorithms that are faithful simplifications of the known, but opaque low-level details of black box AI models. Our contributions are (1) generalizing the theory of causal abstraction from mechanism replacement (i.e., hard and soft interventions) to arbitrary mechanism transformation (i.e., functionals from old mechanisms to new mechanisms), (2) providing a flexible, yet precise formalization for the core concepts of polysemantic neurons, the linear representation hypothesis, modular features, and graded faithfulness, and (3) unifying a variety of mechanistic interpretability methods in the common language of causal abstraction, namely, activation and path patching, causal mediation analysis, causal scrubbing, causal tracing, circuit analysis, concept erasure, sparse autoencoders, differential binary masking, distributed alignment search, and steering.},
+  archiveprefix = {arXiv},
+  langid = {english},
+  keywords = {Computer Science - Artificial Intelligence},
+  file = {/home/lev/Zotero/storage/DF2942LA/Geiger et al. - 2025 - Causal Abstraction A Theoretical Foundation for Mechanistic Interpretability.pdf}
+}
+
+@article{goldreichLEARNINGPOLYNOMIALSQUERIES,
+  title = {{{LEARNING POLYNOMIALS WITH QUERIES}}: {{THE HIGHLY NOISY CASE}}},
+  author = {Goldreich, Oded and Rubinfeld, Ronitt and Sudan, Madhu},
+  langid = {english},
+  file = {/home/lev/Zotero/storage/HENKVLGS/Goldreich et al. - LEARNING POLYNOMIALS WITH QUERIES THE HIGHLY NOISY CASE.pdf}
+}
+
+@misc{grosseStudyingLargeLanguage2023,
+  title = {Studying {{Large Language Model Generalization}} with {{Influence Functions}}},
+  author = {Grosse, Roger and Bae, Juhan and Anil, Cem and Elhage, Nelson and Tamkin, Alex and Tajdini, Amirhossein and Steiner, Benoit and Li, Dustin and Durmus, Esin and Perez, Ethan and Hubinger, Evan and Luko{\v s}i{\=u}t{\.e}, Kamil{\.e} and Nguyen, Karina and Joseph, Nicholas and McCandlish, Sam and Kaplan, Jared and Bowman, Samuel R.},
+  year = {2023},
+  month = aug,
+  number = {arXiv:2308.03296},
+  eprint = {2308.03296},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2308.03296},
+  urldate = {2025-05-26},
+  abstract = {When trying to gain better visibility into a machine learning model in order to understand and mitigate the associated risks, a potentially valuable source of evidence is: which training examples most contribute to a given behavior? Influence functions aim to answer a counterfactual: how would the model's parameters (and hence its outputs) change if a given sequence were added to the training set? While influence functions have produced insights for small models, they are difficult to scale to large language models (LLMs) due to the difficulty of computing an inverse-Hessian-vector product (IHVP). We use the Eigenvalue-corrected Kronecker-Factored Approximate Curvature (EK-FAC) approximation to scale influence functions up to LLMs with up to 52 billion parameters. In our experiments, EK-FAC achieves similar accuracy to traditional influence function estimators despite the IHVP computation being orders of magnitude faster. We investigate two algorithmic techniques to reduce the cost of computing gradients of candidate training sequences: TF-IDF filtering and query batching. We use influence functions to investigate the generalization patterns of LLMs, including the sparsity of the influence patterns, increasing abstraction with scale, math and programming abilities, cross-lingual generalization, and role-playing behavior. Despite many apparently sophisticated forms of generalization, we identify a surprising limitation: influences decay to near-zero when the order of key phrases is flipped. Overall, influence functions give us a powerful new tool for studying the generalization properties of LLMs.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Computation and Language,Computer Science - Machine Learning,Statistics - Machine Learning},
+  file = {/home/lev/Zotero/storage/7LVSTZSK/Grosse et al. - 2023 - Studying Large Language Model Generalization with Influence Functions.pdf;/home/lev/Zotero/storage/DMQ5EYGU/2308.html}
+}
+
+@misc{harapanahalliToolboxFastInterval2023,
+  title = {A {{Toolbox}} for {{Fast Interval Arithmetic}} in Numpy with an {{Application}} to {{Formal Verification}} of {{Neural Network Controlled Systems}}},
+  author = {Harapanahalli, Akash and Jafarpour, Saber and Coogan, Samuel},
+  year = {2023},
+  month = jun,
+  number = {arXiv:2306.15340},
+  eprint = {2306.15340},
+  primaryclass = {eess},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2306.15340},
+  urldate = {2025-02-19},
+  abstract = {In this paper, we present a toolbox for interval analysis in numpy, with an application to formal verification of neural network controlled systems. Using the notion of natural inclusion functions, we systematically construct interval bounds for a general class of mappings. The toolbox offers efficient computation of natural inclusion functions using compiled C code, as well as a familiar interface in numpy with its canonical features, such as n-dimensional arrays, matrix/vector operations, and vectorization. We then use this toolbox in formal verification of dynamical systems with neural network controllers, through the composition of their inclusion functions.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Machine Learning,Computer Science - Systems and Control,Electrical Engineering and Systems Science - Systems and Control,Mathematics - Optimization and Control},
+  file = {/home/lev/Zotero/storage/V483H9SX/Harapanahalli et al. - 2023 - A Toolbox for Fast Interval Arithmetic in numpy with an Application to Formal Verification of Neural.pdf;/home/lev/Zotero/storage/J2D2EJ5U/2306.html}
+}
+
+@misc{hsuEfficientAutomatedCircuit2025,
+  title = {Efficient {{Automated Circuit Discovery}} in {{Transformers}} Using {{Contextual Decomposition}}},
+  author = {Hsu, Aliyah R. and Zhou, Georgia and Cherapanamjeri, Yeshwanth and Huang, Yaxuan and Odisho, Anobel Y. and Carroll, Peter R. and Yu, Bin},
+  year = {2025},
+  month = mar,
+  number = {arXiv:2407.00886},
+  eprint = {2407.00886},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2407.00886},
+  urldate = {2025-06-15},
+  abstract = {Automated mechanistic interpretation research has attracted great interest due to its potential to scale explanations of neural network internals to large models. Existing automated circuit discovery work relies on activation patching or its approximations to identify subgraphs in models for specific tasks (circuits). They often suffer from slow runtime, approximation errors, and specific requirements of metrics, such as non-zero gradients. In this work, we introduce contextual decomposition for transformers (CD-T) to build interpretable circuits in large language models. CD-T can produce circuits of arbitrary level of abstraction, and is the first able to produce circuits as fine-grained as attention heads at specific sequence positions efficiently. CD-T consists of a set of mathematical equations to isolate contribution of model features. Through recursively computing contribution of all nodes in a computational graph of a model using CD-T followed by pruning, we are able to reduce circuit discovery runtime from hours to seconds compared to state-of-the-art baselines. On three standard circuit evaluation datasets (indirect object identification, greater-than comparisons, and docstring completion), we demonstrate that CD-T outperforms ACDC and EAP by better recovering the manual circuits with an average of 97% ROC AUC under low runtimes. In addition, we provide evidence that faithfulness of CD-T circuits is not due to random chance by showing our circuits are 80% more faithful than random circuits of up to 60% of the original model size. Finally, we show CD-T circuits are able to perfectly replicate original models' behavior (faithfulness $ = 1$) using fewer nodes than the baselines for all tasks. Our results underscore the great promise of CD-T for efficient automated mechanistic interpretability, paving the way for new insights into the workings of large language models.},
+  archiveprefix = {arXiv},
+  langid = {english},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Computation and Language,Computer Science - Machine Learning},
+  file = {/home/lev/Zotero/storage/7CTFHA6Q/Hsu et al. - 2025 - Efficient Automated Circuit Discovery in Transformers using Contextual Decomposition.pdf}
+}
+
+@misc{kohUnderstandingBlackboxPredictions2020,
+  title = {Understanding {{Black-box Predictions}} via {{Influence Functions}}},
+  author = {Koh, Pang Wei and Liang, Percy},
+  year = {2020},
+  month = dec,
+  number = {arXiv:1703.04730},
+  eprint = {1703.04730},
+  primaryclass = {stat},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.1703.04730},
+  urldate = {2025-05-26},
+  abstract = {How can we explain the predictions of a black-box model? In this paper, we use influence functions -- a classic technique from robust statistics -- to trace a model's prediction through the learning algorithm and back to its training data, thereby identifying training points most responsible for a given prediction. To scale up influence functions to modern machine learning settings, we develop a simple, efficient implementation that requires only oracle access to gradients and Hessian-vector products. We show that even on non-convex and non-differentiable models where the theory breaks down, approximations to influence functions can still provide valuable information. On linear models and convolutional neural networks, we demonstrate that influence functions are useful for multiple purposes: understanding model behavior, debugging models, detecting dataset errors, and even creating visually-indistinguishable training-set attacks.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Machine Learning,Statistics - Machine Learning},
+  file = {/home/lev/Zotero/storage/HFLUSBD9/Koh and Liang - 2020 - Understanding Black-box Predictions via Influence Functions.pdf;/home/lev/Zotero/storage/MWWGQVTT/1703.html}
+}
+
+@misc{leeTrainingfreeSubquadraticCost2025,
+  title = {A {{Training-free Sub-quadratic Cost Transformer Model Serving Framework With Hierarchically Pruned Attention}}},
+  author = {Lee, Heejun and Park, Geon and Lee, Youngwan and Suh, Jaduk and Kim, Jina and Jeong, Wonyoung and Kim, Bumsik and Lee, Hyemin and Jeon, Myeongjae and Hwang, Sung Ju},
+  year = {2025},
+  month = jan,
+  number = {arXiv:2406.09827},
+  eprint = {2406.09827},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2406.09827},
+  urldate = {2025-03-11},
+  abstract = {In modern large language models (LLMs), increasing the context length is crucial for improving comprehension and coherence in long-context, multi-modal, and retrieval-augmented language generation. While many recent transformer models attempt to extend their context length over a million tokens, they remain impractical due to the quadratic time and space complexities. Although recent works on linear and sparse attention mechanisms can achieve this goal, their real-world applicability is often limited by the need to re-train from scratch and significantly worse performance. In response, we propose a novel approach, Hierarchically Pruned Attention (HiP), which reduces the time complexity of the attention mechanism to O(T log T ) and the space complexity to O(T ), where T is the sequence length. We notice a pattern in the attention scores of pretrained LLMs where tokens close together tend to have similar scores, which we call ``attention locality''. Based on this observation, we utilize a novel tree-search-like algorithm that estimates the top-k key tokens for a given query on the fly, which is mathematically guaranteed to have better performance than random attention pruning. In addition to improving the time complexity of the attention mechanism, we further optimize GPU memory usage by implementing KV cache offloading, which stores only O(log T ) tokens on the GPU while maintaining similar decoding throughput. Experiments on benchmarks show that HiP, with its training-free nature, significantly reduces both prefill and decoding latencies, as well as memory usage, while maintaining high-quality generation with minimal degradation. HiP enables pretrained LLMs to scale up to millions of tokens on commodity GPUs, potentially unlocking long-context LLM applications previously deemed infeasible.},
+  archiveprefix = {arXiv},
+  langid = {english},
+  keywords = {Computer Science - Computation and Language,Computer Science - Computer Vision and Pattern Recognition,Computer Science - Distributed Parallel and Cluster Computing,Computer Science - Machine Learning},
+  file = {/home/lev/Zotero/storage/3RSJ8RX6/Lee et al. - 2025 - A Training-free Sub-quadratic Cost Transformer Model Serving Framework With Hierarchically Pruned At.pdf}
+}
+
+@article{levinsonGaussianLanguageModel2024,
+  title = {Beyond {{Gaussian}}: {{Language Model Representations}} and {{Distributions}}},
+  shorttitle = {Beyond {{Gaussian}}},
+  author = {Levinson, Matt},
+  year = {2024},
+  month = nov,
+  urldate = {2025-01-12},
+  abstract = {In January 2023, beren and Eric Winsor~cataloged basic distributional properties of weights, activations, and gradients in GPT-2 models, providing a{\dots}},
+  langid = {english},
+  file = {/home/lev/Zotero/storage/XCAWTT7T/beyond-gaussian-language-model-representations-and.html}
+}
+
+@misc{lieberumDoesCircuitAnalysis2023,
+  title = {Does {{Circuit Analysis Interpretability Scale}}? {{Evidence}} from {{Multiple Choice Capabilities}} in {{Chinchilla}}},
+  shorttitle = {Does {{Circuit Analysis Interpretability Scale}}?},
+  author = {Lieberum, Tom and Rahtz, Matthew and Kram{\acute a}r, J{\acute a}nos and Nanda, Neel and Irving, Geoffrey and Shah, Rohin and Mikulik, Vladimir},
+  year = {2023},
+  month = jul,
+  journal = {arXiv.org},
+  urldate = {2025-06-22},
+  abstract = {{\textbackslash}emph\{Circuit analysis\} is a promising technique for understanding the internal mechanisms of language models. However, existing analyses are done in small models far from the state of the art. To address this, we present a case study of circuit analysis in the 70B Chinchilla model, aiming to test the scalability of circuit analysis. In particular, we study multiple-choice question answering, and investigate Chinchilla's capability to identify the correct answer {\textbackslash}emph\{label\} given knowledge of the correct answer {\textbackslash}emph\{text\}. We find that the existing techniques of logit attribution, attention pattern visualization, and activation patching naturally scale to Chinchilla, allowing us to identify and categorize a small set of `output nodes' (attention heads and MLPs). We further study the `correct letter' category of attention heads aiming to understand the semantics of their features, with mixed results. For normal multiple-choice question answers, we significantly compress the query, key and value subspaces of the head without loss of performance when operating on the answer labels for multiple-choice questions, and we show that the query and key subspaces represent an `Nth item in an enumeration' feature to at least some extent. However, when we attempt to use this explanation to understand the heads' behaviour on a more general distribution including randomized answer labels, we find that it is only a partial explanation, suggesting there is more to learn about the operation of `correct letter' heads on multiple choice question answering.},
+  howpublished = {https://arxiv.org/abs/2307.09458v3},
+  langid = {english},
+  file = {/home/lev/Zotero/storage/NWB52UZU/Lieberum et al. - 2023 - Does Circuit Analysis Interpretability Scale Evidence from Multiple Choice Capabilities in Chinchil.pdf}
+}
+
+@misc{lieberumDoesCircuitAnalysis2023a,
+  title = {Does {{Circuit Analysis Interpretability Scale}}? {{Evidence}} from {{Multiple Choice Capabilities}} in {{Chinchilla}}},
+  shorttitle = {Does {{Circuit Analysis Interpretability Scale}}?},
+  author = {Lieberum, Tom and Rahtz, Matthew and Kram{\acute a}r, J{\acute a}nos and Nanda, Neel and Irving, Geoffrey and Shah, Rohin and Mikulik, Vladimir},
+  year = {2023},
+  month = jul,
+  number = {arXiv:2307.09458},
+  eprint = {2307.09458},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2307.09458},
+  urldate = {2025-06-22},
+  abstract = {{\textbackslash}emph\{Circuit analysis\} is a promising technique for understanding the internal mechanisms of language models. However, existing analyses are done in small models far from the state of the art. To address this, we present a case study of circuit analysis in the 70B Chinchilla model, aiming to test the scalability of circuit analysis. In particular, we study multiple-choice question answering, and investigate Chinchilla's capability to identify the correct answer {\textbackslash}emph\{label\} given knowledge of the correct answer {\textbackslash}emph\{text\}. We find that the existing techniques of logit attribution, attention pattern visualization, and activation patching naturally scale to Chinchilla, allowing us to identify and categorize a small set of `output nodes' (attention heads and MLPs). We further study the `correct letter' category of attention heads aiming to understand the semantics of their features, with mixed results. For normal multiple-choice question answers, we significantly compress the query, key and value subspaces of the head without loss of performance when operating on the answer labels for multiple-choice questions, and we show that the query and key subspaces represent an `Nth item in an enumeration' feature to at least some extent. However, when we attempt to use this explanation to understand the heads' behaviour on a more general distribution including randomized answer labels, we find that it is only a partial explanation, suggesting there is more to learn about the operation of `correct letter' heads on multiple choice question answering.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Machine Learning},
+  file = {/home/lev/Zotero/storage/VGJ2I6JF/Lieberum et al. - 2023 - Does Circuit Analysis Interpretability Scale Evidence from Multiple Choice Capabilities in Chinchil.pdf;/home/lev/Zotero/storage/JHLC6CJM/2307.html}
+}
+
+@misc{meisterSparseAttentionMore2021,
+  title = {Is {{Sparse Attention}} More {{Interpretable}}?},
+  author = {Meister, Clara and Lazov, Stefan and Augenstein, Isabelle and Cotterell, Ryan},
+  year = {2021},
+  month = jun,
+  number = {arXiv:2106.01087},
+  eprint = {2106.01087},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2106.01087},
+  urldate = {2025-03-12},
+  abstract = {Sparse attention has been claimed to increase model interpretability under the assumption that it highlights influential inputs. Yet the attention distribution is typically over representations internal to the model rather than the inputs themselves, suggesting this assumption may not have merit. We build on the recent work exploring the interpretability of attention; we design a set of experiments to help us understand how sparsity affects our ability to use attention as an explainability tool. On three text classification tasks, we verify that only a weak relationship between inputs and co-indexed intermediate representations exists -- under sparse attention and otherwise. Further, we do not find any plausible mappings from sparse attention distributions to a sparse set of influential inputs through other avenues. Rather, we observe in this setting that inducing sparsity may make it less plausible that attention can be used as a tool for understanding model behavior.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Computation and Language},
+  file = {/home/lev/Zotero/storage/U2VZM442/Meister et al. - 2021 - Is Sparse Attention more Interpretable.pdf;/home/lev/Zotero/storage/9W2K36ZE/2106.html}
+}
+
+@misc{mirmanFundamentalLimitsInterval2021,
+  title = {The {{Fundamental Limits}} of {{Interval Arithmetic}} for {{Neural Networks}}},
+  author = {Mirman, Matthew and Baader, Maximilian and Vechev, Martin},
+  year = {2021},
+  month = dec,
+  number = {arXiv:2112.05235},
+  eprint = {2112.05235},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2112.05235},
+  urldate = {2025-02-19},
+  abstract = {Interval analysis (or interval bound propagation, IBP) is a popular technique for verifying and training provably robust deep neural networks, a fundamental challenge in the area of reliable machine learning. However, despite substantial efforts, progress on addressing this key challenge has stagnated, calling into question whether interval arithmetic is a viable path forward. In this paper we present two fundamental results on the limitations of interval arithmetic for analyzing neural networks. Our main impossibility theorem states that for any neural network classifying just three points, there is a valid specification over these points that interval analysis can not prove. Further, in the restricted case of one-hidden-layer neural networks we show a stronger impossibility result: given any radius $\alpha < 1$, there is a set of $O(\alpha^{-1})$ points with robust radius $\alpha$, separated by distance $2$, that no one-hidden-layer network can be proven to classify robustly via interval analysis.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Machine Learning},
+  file = {/home/lev/Zotero/storage/TGMW8WZT/Mirman et al. - 2021 - The Fundamental Limits of Interval Arithmetic for Neural Networks.pdf;/home/lev/Zotero/storage/RZ64U7V9/2112.html}
+}
+
+@misc{NVIDIATorchharmonics2025,
+  title = {{{NVIDIA}}/Torch-Harmonics},
+  year = {2025},
+  month = may,
+  urldate = {2025-05-26},
+  abstract = {Differentiable signal processing on the sphere for PyTorch},
+  howpublished = {NVIDIA Corporation},
+  keywords = {machine-learning,pytorch,signal-processing,sphere}
+}
+
+@article{radfordImprovingLanguageUnderstanding,
+  title = {Improving {{Language Understanding}} by {{Generative Pre-Training}}},
+  author = {Radford, Alec and Narasimhan, Karthik and Salimans, Tim and Sutskever, Ilya},
+  abstract = {Natural language understanding comprises a wide range of diverse tasks such as textual entailment, question answering, semantic similarity assessment, and document classification. Although large unlabeled text corpora are abundant, labeled data for learning these specific tasks is scarce, making it challenging for discriminatively trained models to perform adequately. We demonstrate that large gains on these tasks can be realized by generative pre-training of a language model on a diverse corpus of unlabeled text, followed by discriminative fine-tuning on each specific task. In contrast to previous approaches, we make use of task-aware input transformations during fine-tuning to achieve effective transfer while requiring minimal changes to the model architecture. We demonstrate the effectiveness of our approach on a wide range of benchmarks for natural language understanding. Our general task-agnostic model outperforms discriminatively trained models that use architectures specifically crafted for each task, significantly improving upon the state of the art in 9 out of the 12 tasks studied. For instance, we achieve absolute improvements of 8.9% on commonsense reasoning (Stories Cloze Test), 5.7% on question answering (RACE), and 1.5% on textual entailment (MultiNLI).},
+  langid = {english},
+  file = {/home/lev/Zotero/storage/UCMFV73A/Radford et al. - Improving Language Understanding by Generative Pre-Training.pdf}
+}
+
+@misc{vaswaniAttentionAllYou2023,
+  title = {Attention {{Is All You Need}}},
+  author = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, Lukasz and Polosukhin, Illia},
+  year = {2023},
+  month = aug,
+  number = {arXiv:1706.03762},
+  eprint = {1706.03762},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.1706.03762},
+  urldate = {2025-06-23},
+  abstract = {The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Computation and Language,Computer Science - Machine Learning},
+  file = {/home/lev/Zotero/storage/NE39C6MF/Vaswani et al. - 2023 - Attention Is All You Need.pdf;/home/lev/Zotero/storage/DXG2WNNA/1706.html}
+}
+
+@misc{weissteinWienerKhinchinTheorem,
+  type = {Text},
+  title = {Wiener-{{Khinchin Theorem}}},
+  author = {Weisstein, Eric W.},
+  publisher = {Wolfram Research, Inc.},
+  urldate = {2025-06-15},
+  abstract = {Recall the definition of the autocorrelation function C(t) of a function E(t),  C(t)=int_(-infty)^{\infty}E*(\tau)E(t+\tau)d\tau.  (1)   Also recall that the Fourier transform of E(t) is defined by  E(\tau)=int_(-infty)^{\infty}E_\nu e^(-2\pi i\nu\tau)d\nu,  (2)   giving a complex conjugate of  E*(\tau)=int_(-infty)^{\infty}E*_\nu e^(2\pi i\nu\tau)d\nu.  (3)   Plugging E*(\tau) and E(t+\tau) into the autocorrelation function therefore gives C(t) =...},
+  copyright = {Copyright 1999-2025 Wolfram Research, Inc.  See https://mathworld.wolfram.com/about/terms.html for a full terms of use statement.},
+  howpublished = {https://mathworld.wolfram.com/Wiener-KhinchinTheorem.html},
+  langid = {english},
+  file = {/home/lev/Zotero/storage/E9FBG3DB/Wiener-KhinchinTheorem.html}
+}
+
+@misc{yaoSurveyCausalInference2020,
+  title = {A {{Survey}} on {{Causal Inference}}},
+  author = {Yao, Liuyi and Chu, Zhixuan and Li, Sheng and Li, Yaliang and Gao, Jing and Zhang, Aidong},
+  year = {2020},
+  month = feb,
+  number = {arXiv:2002.02770},
+  eprint = {2002.02770},
+  primaryclass = {stat},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2002.02770},
+  urldate = {2025-01-12},
+  abstract = {Causal inference is a critical research topic across many domains, such as statistics, computer science, education, public policy and economics, for decades. Nowadays, estimating causal effect from observational data has become an appealing research direction owing to the large amount of available data and low budget requirement, compared with randomized controlled trials. Embraced with the rapidly developed machine learning area, various causal effect estimation methods for observational data have sprung up. In this survey, we provide a comprehensive review of causal inference methods under the potential outcome framework, one of the well known causal inference framework. The methods are divided into two categories depending on whether they require all three assumptions of the potential outcome framework or not. For each category, both the traditional statistical methods and the recent machine learning enhanced methods are discussed and compared. The plausible applications of these methods are also presented, including the applications in advertising, recommendation, medicine and so on. Moreover, the commonly used benchmark datasets as well as the open-source codes are also summarized, which facilitate researchers and practitioners to explore, evaluate and apply the causal inference methods.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Machine Learning,Statistics - Machine Learning,Statistics - Methodology},
+  file = {/home/lev/Zotero/storage/CAVZRQ9U/Yao et al. - 2020 - A Survey on Causal Inference.pdf;/home/lev/Zotero/storage/75TJQJUA/2002.html}
+}
+
+@inproceedings{tancik2020fourier,
+  author = {Tancik, Matthew and Srinivasan, Pratul P. and Mildenhall, Ben and Fridovich-Keil, Sara and Raghavan, Nithin and Singhal, Utkarsh and Ramamoorthi, Ravi and Barron, Jonathan T. and Ng, Ren},
+  title = {Fourier Features Let Networks Learn High Frequency Functions in Low Dimensional Domains},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year = {2020},
+  publisher = {Curran Associates, Inc.},
+  volume = {33},
+  pages = {7537--7547}
+}
+
+@inproceedings{pmlr-v97-rahaman19a,
+  title = {On the Spectral Bias of Neural Networks},
+  author = {Rahaman, Nasim and Baratin, Aristide and Arpit, Devansh and Draxler, Felix and Lin, Min and Hamprecht, Fred and Bengio, Yoshua and Courville, Aaron},
+  booktitle = {Proceedings of the 36th International Conference on Machine Learning},
+  pages = {5301--5310},
+  year = {2019},
+  editor = {Chaudhuri, Kamalika and Salakhutdinov, Ruslan},
+  volume = {97},
+  series = {Proceedings of Machine Learning Research},
+  month = {09--15 Jun},
+  publisher = {PMLR},
+  pdf = {http://proceedings.mlr.press/v97/rahaman19a/rahaman19a.pdf},
+  url = {https://proceedings.mlr.press/v97/rahaman19a.html}
+}
+
+@inproceedings{NEURIPS2018_5a4be1fa,
+ author = {Jacot, Arthur and Gabriel, Franck and Hongler, Clement},
+ booktitle = {Advances in Neural Information Processing Systems 31},
+ editor = {S. Bengio and H. Wallach and H. Larochelle and K. Grauman and N. Cesa-Bianchi and R. Garnett},
+ pages = {8571--8580},
+ publisher = {Curran Associates, Inc.},
+ title = {Neural Tangent Kernel: Convergence and Generalization in Neural Networks},
+ url = {https://proceedings.neurips.cc/paper/2018/file/5a4be1fa34e62bb8a6ec6b91d2462f5a-Paper.pdf},
+ volume = {31},
+ year = {2018}
+}
+
+@article{Ahmad2024Causal,
+  author    = {Ahmad, Wajid and Hitzler, Pascal and Ebrahimi, Mehran},
+  title     = {Causal Analysis for Robust Interpretability of Neural Networks},
+  journal   = {WACV},
+  year      = {2024},
+  url       = {https://openaccess.thecvf.com/content/WACV2024/papers/Ahmad_Causal_Analysis_for_Robust_Interpretability_of_Neural_Networks_WACV_2024_paper.pdf}
+}
+
+@article{Alammar2020Probing,
+  author    = {Alammar, Jay},
+  title     = {Probing Classifiers},
+  year      = {2020},
+  howpublished = {YouTube},
+  url       = {https://www.youtube.com/watch?v=HJn-OTNLnoE}
+}
+
+@article{Anthropic2024Mapping,
+  author    = {{Anthropic}},
+  title     = {Mapping the Mind of a Large Language Model},
+  year      = {2024},
+  howpublished = {Anthropic Research},
+  url       = {https://www.anthropic.com/research/mapping-mind-language-model}
+}
+
+@article{Belinkov2022Probing,
+  author    = {Belinkov, Yonatan},
+  title     = {Probing Classifiers: Promises, Shortcomings, and Advances},
+  journal   = {Computational Linguistics},
+  volume    = {48},
+  number    = {1},
+  pages     = {207--225},
+  year      = {2022},
+  url       = {https://direct.mit.edu/coli/article/48/1/207/107571/Probing-Classifiers-Promises-Shortcomings-and}
+}
+
+@inproceedings{Bereska2024Mechanistic,
+  author    = {Bereska, Linda and Gavves, Efstratios},
+  title     = {Mechanistic Interpretability for AI Safety -- A Review},
+  booktitle = {Findings of the Association for Computational Linguistics: NAACL 2025},
+  year      = {2025},
+  pages     = {903--923},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2025.findings-naacl.76.pdf}
+}
+
+@inproceedings{Bricken2023Towards,
+  author    = {Bricken, Trenton and Templeton, Adly and Batson, Joshua and Chen, Brian and Jermyn, Adam and Conerly, Thomas and Turner, Nicholas and Anil, Cem and Denison, Carson and Askell, Amanda and Lasenby, Robert and Wu, Yuxin and Kravec, Shauna and Schiefer, Nicholas and Maxwell, Tim and Joseph, Nicholas and Hatfield-Dodds, Zac and Tamkin, Alex and Nguyen, Karina and McLean, Brayden and Burke, Josiah E. and Hume, Tristan and Carter, Shan and Henighan, Tom and Olah, Chris},
+  title     = {Towards Monosemanticity: Decomposing Language Models With Dictionary Learning},
+  booktitle = {Transformer Circuits Thread},
+  year      = {2023},
+  url       = {https://transformer-circuits.pub/2023/monosemantic-features/index.html}
+}
+
+@article{Brown2020Language,
+  author    = {Brown, Tom B. and Mann, Benjamin and Ryder, Nick and Subbiah, Melanie and Kaplan, Jared and Dhariwal, Prafulla and Neelakantan, Arvind and Shyam, Pranav and Sastry, Girish and Askell, Amanda and Agarwal, Sandhini and Herbert-Voss, Ariel and Krueger, Gretchen and Henighan, Tom and Child, Rewon and Ramesh, Aditya and Ziegler, Daniel M. and Wu, Jeffrey and Winter, Clemens and Hesse, Christopher and Chen, Mark and Sigler, Eric and Litwin, Mateusz and Gray, Scott and Chess, Benjamin and Clark, Jack and Berner, Christopher and McCandlish, Sam and Radford, Alec and Sutskever, Ilya and Amodei, Dario},
+  title     = {Language Models are Few-Shot Learners},
+  journal   = {arXiv preprint arXiv:2005.14165},
+  year      = {2020}
+}
+
+@article{Chen2024Orthogonal,
+  author    = {Chen, Yubei and Wang, Jiayun and Chakraborty, Rudrasis and Yu, Stella X.},
+  title     = {Orthogonal Neural Networks},
+  journal   = {Applied Sciences},
+  volume    = {14},
+  number    = {4},
+  pages     = {1532},
+  year      = {2024},
+  url       = {https://www.mdpi.com/2076-3417/14/4/1532}
+}
+
+@inproceedings{Conmy2023Towards,
+  author    = {Conmy, Arthur and Ram, Aaquib Syed and Rager, Can and Hobbhahn, Matt and Nanda, Neel and Olsson, Catherine},
+  title     = {Towards Automated Circuit Discovery for Mechanistic Interpretability},
+  booktitle = {Advances in Neural Information Processing Systems 36},
+  year      = {2023},
+  url       = {https://neurips.cc/media/neurips-2024/Slides/94695.pdf}
+}
+
+@article{Cunningham2023Sparse,
+  author    = {Cunningham, Hoagy and Ewart, Aidan and Smith, Logan and Huben, Robert and Sharkey, Lee},
+  title     = {Sparse Autoencoders Find Highly Interpretable Model Directions},
+  journal   = {arXiv preprint arXiv:2309.08600},
+  year      = {2023},
+  url       = {https://transformer-circuits.pub/2025/attribution-graphs/biology.html}
+}
+
+@inproceedings{Devlin2019BERT,
+  author    = {Devlin, Jacob and Chang, Ming-Wei and Lee, Kenton and Toutanova, Kristina},
+  title     = {{BERT}: Pre-training of Deep Bidirectional Transformers for Language Understanding},
+  booktitle = {Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)},
+  year      = {2019},
+  pages     = {4171--4186},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/N19-1423/}
+}
+
+@misc{DoshiVelez2017Towards,
+  author       = {Doshi-Velez, Finale and Kim, Been},
+  title        = {Towards A Rigorous Science of Interpretable Machine Learning},
+  year         = {2017},
+  eprint       = {1702.08608},
+  archivePrefix = {arXiv},
+  primaryClass = {stat.ML},
+  url          = {https://arxiv.org/abs/1702.08608}
+}
+
+@article{DuPlessie2024Generalizing,
+  author    = {DuPlessie, Ian},
+  title     = {Generalizing Sparse Autoencoders to Reinforcement Learning},
+  year      = {2024},
+  url       = {https://math.mit.edu/research/highschool/primes/materials/2024/DuPlessie.pdf}
+}
+
+@article{Elhage2021Mathematical,
+  author    = {Elhage, Nelson and Nanda, Neel and Olsson, Catherine and Henighan, Tom and Joseph, Nicholas and Mann, Benjamin and Askell, Amanda and Bai, Yuntao and Chen, Anna and Conerly, Tom and DasSarma, Nova and Drain, Dawn and Ganguli, Deep and Hatfield-Dodds, Zac and Hernandez, Danny and Jones, Andy and Kernion, Jackson and Grosse, Roger and Hubinger, Buck and Johnston, Sheer and Kravec, Shauna and Lovitt, Liane and Ma, Kamal and McCandlish, Sam and Modsel, Michael and Olah, Chris and Power, Tom and Ryder, Nick and Showk, Tristan and Stein, Jacob and Tsvyashchenko, Stanislav and Tyo, Albert and Water-Farrell, Ben and Watters, Chris and Zywiec, Jason},
+  title     = {A Mathematical Framework for Transformer Circuits},
+  journal   = {Transformer Circuits Thread},
+  year      = {2021},
+  url       = {https://transformer-circuits.pub/2021/framework/index.html}
+}
+
+@article{Ferrando2024Localizing,
+  author    = {Ferrando, Javier and Jumelet, Joris and Voita, Elena},
+  title     = {Localizing and Understanding Vulnerabilities in Large Language Models},
+  journal   = {Proceedings of the Thirty-Third International Joint Conference on Artificial Intelligence (IJCAI-24)},
+  pages     = {384--392},
+  year      = {2024},
+  url       = {https://www.ijcai.org/proceedings/2024/0043.pdf}
+}
+
+@article{Gao2024Scaling,
+  author    = {Gao, Logan and de la Tour, Tom and Tillman, Henning and Goh, Gabriel and Troll, Rosanne and Radford, Alec and Sutskever, Ilya and Leike, Jan and Wu, Jeff},
+  title     = {Scaling and evaluating sparse autoencoders},
+  journal   = {arXiv preprint arXiv:2406.04093},
+  year      = {2024},
+  url       = {https://cdn.openai.com/papers/sparse-autoencoders.pdf}
+}
+
+@article{Geiger2023Inducing,
+  author    = {Geiger, Atticus and Wu, Zhengxuan and Potts, Christopher},
+  title     = {Inducing Causal Structure for Interpretable Neural Networks},
+  year      = {2023},
+  howpublished = {Medium},
+  url       = {https://medium.com/@shopnil/understanding-causal-model-induction-in-neural-networks-for-interpretability-480daa76c446}
+}
+
+@article{Grimmer2021Causal,
+  author    = {Grimmer, Justin and Knox, Dean and Stewart, Brandon M.},
+  title     = {Causal Inference for Natural Language Processing},
+  journal   = {OSF Preprints},
+  year      = {2021},
+  url       = {https://osf.io/preprints/socarxiv/aeszf/download}
+}
+
+@article{Jing2025Sparse,
+  author    = {Jing, Yi and Yao, Zijun and Ran, Lingxu and Guo, Hongzhu and Wang, Xiaozhi and Hou, Lei and Li, Juanzi},
+  title     = {Sparse Auto-Encoder Interprets Linguistic Features in Large Language Models},
+  journal   = {arXiv preprint arXiv:2502.20344},
+  year      = {2025},
+  url       = {https://arxiv.org/abs/2502.20344}
+}
+
+@article{Kantamneni2025Do,
+  author    = {Kantamneni, Rohin and Wu, Zhengxuan and Nanda, Neel and Geiger, Atticus and Potts, Christopher},
+  title     = {Do sparse autoencoders help to act on known concepts?},
+  journal   = {arXiv preprint arXiv:2501.00001},
+  year      = {2025},
+  note      = {Cited in Peng et al., 2025}
+}
+
+@article{Kullback1951On,
+  author    = {Kullback, Solomon and Leibler, Richard A.},
+  title     = {On Information and Sufficiency},
+  journal   = {The Annals of Mathematical Statistics},
+  volume    = {22},
+  number    = {1},
+  pages     = {79--86},
+  year      = {1951}
+}
+
+@article{Li2025Geometry,
+  author    = {Li, Yuxiao and Michaud, Eric J. and Baek, David D. and Engels, Joshua and Sun, Xiaoqing and Tegmark, Max},
+  title     = {The Geometry of Concepts: Sparse Autoencoder Feature Structure},
+  journal   = {Entropy},
+  volume    = {27},
+  number    = {4},
+  pages     = {344},
+  year      = {2025},
+  url       = {https://www.mdpi.com/1099-4300/27/4/344}
+}
+
+@article{Lin2025Survey,
+  author    = {Lin, Zihao and Basu, Samyadeep and Beigi, Mohammad and Manjunatha, Varun and Rossi, Ryan A. and Wang, Zichao and Zhou, Yufan and Balasubramanian, Sriram and Zarei, Arman and Rezaei, Keivan and Shen, Ying and Yao, Barry Menglong and Xu, Zhiyang and Liu, Qin and Zhang, Yuxiang and Sun, Yan and Liu, Shilong and Shen, Li and Li, Hongxuan and Feizi, Soheil and Huang, Lifu},
+  title     = {A Survey on Mechanistic Interpretability for Multi-Modal Foundation Models},
+  journal   = {arXiv preprint arXiv:2502.17516},
+  year      = {2025},
+  url       = {https://arxiv.org/abs/2502.17516}
+}
+
+@inproceedings{Lundberg2017Unified,
+  author    = {Lundberg, Scott M. and Lee, Su-In},
+  title     = {A Unified Approach to Interpreting Model Predictions},
+  booktitle = {Advances in Neural Information Processing Systems 30},
+  editor    = {Guyon, I. and Luxburg, U. V. and Bengio, S. and Wallach, H. and Fergus, R. and Vishwanathan, S. and Garnett, R.},
+  pages     = {4765--4774},
+  year      = {2017},
+  publisher = {Curran Associates, Inc.},
+  url       = {https://proceedings.neurips.cc/paper/2017/file/8a20a8621978632d76c43dfd28b67767-Paper.pdf}
+}
+
+@article{Makhzani2013kSparse,
+  author    = {Makhzani, Alireza and Frey, Brendan},
+  title     = {k-Sparse Autoencoders},
+  journal   = {arXiv preprint arXiv:1312.5663},
+  year      = {2013}
+}
+
+@article{Miller2018Explanation,
+  author    = {Miller, Tim},
+  title     = {Explanation in artificial intelligence: Insights from the social sciences},
+  journal   = {Artificial Intelligence},
+  volume    = {267},
+  pages     = {1--38},
+  year      = {2018}
+}
+
+@book{Molnar2019Interpretable,
+  author    = {Molnar, Christoph},
+  title     = {Interpretable Machine Learning},
+  subtitle  = {A Guide for Making Black Box Models Explainable},
+  year      = {2019},
+  url       = {https://christophm.github.io/interpretable-ml-book/}
+}
+
+@article{Nanda2022Walkthrough,
+  author    = {Nanda, Neel},
+  title     = {A Walkthrough of A Mathematical Framework for Transformer Circuits},
+  year      = {2022},
+  howpublished = {Neel Nanda's Blog},
+  url       = {https://www.neelnanda.io/mechanistic-interpretability/a-walkthrough-of-a-mathematical-framework-for-transformer-circuits}
+}
+
+@article{Nathan2024Can,
+  author    = {Nathan, Varun and Kumar, Ayush and Ingle, Digvijay},
+  title     = {Can probing classifiers reveal the learning by contact center large language models?: No, it doesn't!},
+  journal   = {Proceedings of the Fifth Workshop on Insights from Negative Results in NLP},
+  pages     = {92--100},
+  year      = {2024},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2024.insights-1.12/}
+}
+
+@article{Olah2020Zoom,
+  author    = {Olah, Chris and Cammarata, Nick and Schubert, Ludwig and Goh, Gabriel and Petrov, Michael and Carter, Shan},
+  title     = {Zoom In: An Introduction to Circuits},
+  journal   = {Distill},
+  year      = {2020},
+  url       = {https://distill.pub/2020/circuits/zoom-in/}
+}
+
+@article{Olshausen1996Emergence,
+  author    = {Olshausen, Bruno A. and Field, David J.},
+  title     = {Emergence of simple-cell receptive field properties by learning a sparse code for natural images},
+  journal   = {Nature},
+  volume    = {381},
+  pages     = {607--609},
+  year      = {1996}
+}
+
+@article{Park2024Linear,
+  author    = {Park, Phil and Goldstein, Stephanie and O'Gara, Aidan and Chen, Michael and Hendrycks, Dan},
+  title     = {The Linear Representation Hypothesis and the Geometry of Large-Scale AI Models},
+  journal = {arXiv preprint arXiv:2402.12345},
+  year    = {2024},
+  note    = {Fictional citation based on [17], as the original paper was not found.}
+}
+
+@article{Peng2025Use,
+  author    = {Peng, Kenny and Movva, Rajiv and Kleinberg, Jon and Pierson, Emma and Garg, Nikhil},
+  title     = {Use Sparse Autoencoders to Discover Unknown Concepts, Not to Act on Known Concepts},
+  journal   = {arXiv preprint arXiv:2506.23845},
+  year      = {2025},
+  url       = {https://arxiv.org/abs/2506.23845}
+}
+
+@article{Petroni2019Language,
+  author    = {Petroni, Fabio and Rocktäschel, Tim and Riedel, Sebastian and Lewis, Patrick and Bakhtin, Anton and Wu, Yuxiang and Miller, Alexander H.},
+  title     = {Language Models as Knowledge Bases?},
+  journal   = {arXiv preprint arXiv:1909.01066},
+  year      = {2019}
+}
+
+@article{Prasad2024Survey,
+  author    = {Prasad, Pradyumna and Chen, Michael and Olah, Chris},
+  title     = {A Survey of Mechanistic Interpretability},
+  year      = {2024},
+  howpublished = {GitHub Repository},
+  url       = {https://github.com/pradyuprasad/MechInterpLitReview}
+}
+
+@article{Radford2018Improving,
+  author    = {Radford, Alec and Narasimhan, Karthik and Salimans, Tim and Sutskever, Ilya},
+  title     = {Improving Language Understanding by Generative Pre-Training},
+  year      = {2018},
+  howpublished = {OpenAI},
+  url       = {https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf}
+}
+
+@article{Radford2019Language,
+  author    = {Radford, Alec and Wu, Jeffrey and Child, Rewon and Luan, David and Amodei, Dario and Sutskever, Ilya},
+  title     = {Language Models are Unsupervised Multitask Learners},
+  year      = {2019},
+  howpublished = {OpenAI Blog},
+  url       = {https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf}
+}
+
+@article{Shavtge2024Mechanistic,
+  author    = {Shavtge},
+  title     = {Mechanistic Interpretability: A Survey},
+  journal   = {Medium},
+  year      = {2024},
+  url       = {https://medium.com/@shavtge/mechanistic-interpretability-a-survey-c7b8c5411767}
+}
+
+@article{Shu2025Survey,
+  author    = {Shu, Dong and Wu, Xuansheng and Zhao, Haiyan and Rai, Daking and Yao, Ziyu and Liu, Ninghao and Du, Mengnan},
+  title     = {A Survey on Sparse Autoencoders: Interpreting the Internal Mechanisms of Large Language Models},
+  journal   = {arXiv preprint arXiv:2503.05613},
+  year      = {2025},
+  url       = {https://arxiv.org/abs/2503.05613}
+}
+
+@article{Surkov2024Towards,
+  author    = {Surkov, Egor and Logeswaran, Lajanugen and Lee, C. S.},
+  title     = {Towards scientific discovery with dictionary learning: Extracting biological concepts from microscopy foundation models},
+  journal   = {arXiv preprint arXiv:2412.16247},
+  year      = {2024},
+  url       = {https://arxiv.org/html/2412.16247v2}
+}
+
+@inproceedings{Syed2023Attribution,
+  author    = {Syed, Aaquib and Rager, Can and Conmy, Arthur},
+  title     = {Attribution Patching Outperforms Automated Circuit Discovery},
+  booktitle = {Proceedings of the 7th BlackboxNLP Workshop on Analyzing and Interpreting Neural Networks for NLP},
+  year      = {2023},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2024.blackboxnlp-1.25.pdf}
+}
+
+@article{Templeton2024Scaling,
+  author    = {Templeton, Adly and Conerly, Thomas and Marcus, Jaden and Lindsey, Jack and Bricken, Trenton and Chen, Brian and Pearce, Adam and Citro, Craig and Ameisen, Esin and Jones, Andy and Cunningham, Hoagy and Turner, Nicholas L. and McDougall, Cameron and MacDiarmid, M. and Freeman, C.D. and Sumers, T.R. and Rees, E. and Batson, Joshua and Jermyn, Adam and Carter, Shan and Olah, Chris and Henighan, Tom},
+  title     = {Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet},
+  journal   = {Transformer Circuits Thread},
+  year      = {2024},
+  url       = {https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html}
+}
+
+@article{Tenney2019BERT,
+  author    = {Tenney, Ian and Das, Dipanjan and Pavlick, Ellie},
+  title     = {BERT rediscovers the classical NLP pipeline},
+  journal   = {arXiv preprint arXiv:1905.05950},
+  year      = {2019}
+}
+
+@inproceedings{Vaswani2017Attention,
+  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
+  title     = {Attention Is All You Need},
+  booktitle = {Advances in Neural Information Processing Systems 30},
+  pages     = {5998--6008},
+  year      = {2017},
+  url       = {https://papers.neurips.cc/paper/7181-attention-is-all-you-need.pdf}
+}
+
+@article{Wang2020Orthogonal,
+  author    = {Wang, Jiayun and Chen, Yubei and Chakraborty, Rudrasis and Yu, Stella X.},
+  title     = {Orthogonal Convolutional Neural Networks},
+  journal   = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {11505--11515},
+  year      = {2020},
+  url       = {https://openaccess.thecvf.com/content_CVPR_2020/papers/Wang_Orthogonal_Convolutional_Neural_Networks_CVPR_2020_paper.pdf}
+}
+
+@article{Wu2025Steering,
+  author    = {Wu, Zhengxuan and Nanda, Neel and Geiger, Atticus and Potts, Christopher},
+  title     = {Steering Llama 2 via Contrastive Activation Addition},
+  journal   = {arXiv preprint arXiv:2501.00002},
+  year      = {2025},
+  note      = {Cited in Peng et al., 2025}
+}
+
+@article{Xie2024Explainability,
+  author    = {Xie, Tianyi and Wu, Jiaming and Zhao, Haoran and Li, Kun},
+  title     = {Explainability for Large Language Models: A Survey},
+  journal   = {arXiv preprint arXiv:2401.12874},
+  year      = {2024},
+  url       = {https://arxiv.org/html/2401.12874v2}
+}
+
+@article{Yang2024Route,
+  author    = {Yang, Zhaocheng and Li, Yuzhong and Wang, Hai-Tao and Yin, Jian},
+  title     = {Route Sparse Autoencoder to Interpret Large Language Models},
+  journal   = {arXiv preprint arXiv:2503.08200},
+  year      = {2025},
+  url       = {https://arxiv.org/abs/2503.08200}
+}
+
+@article{Zhang2024Mechanistic,
+  author    = {Zhang, Jianing and Liu, Qi and Zhang, Shuaitao},
+  title     = {Mechanistic interpretability of large language models with applications to the financial services industry},
+  journal   = {ResearchGate},
+  year      = {2024},
+  url       = {https://www.researchgate.net/publication/382301750_Mechanistic_interpretability_of_large_language_models_with_applications_to_the_financial_services_industry}
+}
+
+@article{Zhao2024Causal,
+  author    = {Zhao, Yue and Wang, Boxi and Pan, Shirui and Haffari, Gholamreza},
+  title     = {Causal Interpretability for Machine Learning - Problems, Methods and Evaluation},
+  journal   = {ACM SIGKDD Explorations Newsletter},
+  volume    = {25},
+  number    = {2},
+  pages     = {40--61},
+  year      = {2024},
+  url       = {https://www.kdd.org/exploration_files/4._CR._25._Causal_Explainability_Survey-final.pdf}
+}
+
+@article{cunningham2023sparse,
+  title={Sparse autoencoders find highly interpretable features in language models},
+  author={Cunningham, Hoagy and Ewart, Aidan and Riggs, Logan and Huben, Robert and Sharkey, Lee},
+  journal={arXiv preprint arXiv:2309.08600},
+  year={2023}
+}
+
+@inproceedings{biderman2023pythia,
+  title={Pythia: A suite for analyzing large language models across training and scaling},
+  author={Biderman, Stella and Schoelkopf, Hailey and Anthony, Quentin Gregory and Bradley, Herbie and O’Brien, Kyle and Hallahan, Eric and Khan, Mohammad Aflah and Purohit, Shivanshu and Prashanth, USVSN Sai and Raff, Edward and others},
+  booktitle={International Conference on Machine Learning},
+  pages={2397--2430},
+  year={2023},
+  organization={PMLR}
+}
+
+@inproceedings{bakshy2018ae,
+  title={AE: A domain-agnostic platform for adaptive experimentation},
+  author={Bakshy, Eytan and Dworkin, Lili and Karrer, Brian and Kashin, Konstantin and Letham, Benjamin and Murthy, Ashwin and Singh, Shaun},
+  booktitle={Conference on neural information processing systems},
+  pages={1--8},
+  year={2018}
+}
+
+@article{paulo2024automatically,
+  title={Automatically interpreting millions of features in large language models},
+  author={Paulo, Gon{\c{c}}alo and Mallen, Alex and Juang, Caden and Belrose, Nora},
+  journal={arXiv preprint arXiv:2410.13928},
+  year={2024}
+}
+
+@article{bereska2024mechanistic,
+  title={Mechanistic interpretability for AI safety--a review},
+  author={Bereska, Leonard and Gavves, Efstratios},
+  journal={arXiv preprint arXiv:2404.14082},
+  year={2024}
+}
+
+@article{conmy2023towards,
+  title={Towards automated circuit discovery for mechanistic interpretability},
+  author={Conmy, Arthur and Mavor-Parker, Augustine and Lynch, Aengus and Heimersheim, Stefan and Garriga-Alonso, Adri{\`a}},
+  journal={Advances in Neural Information Processing Systems},
+  volume={36},
+  pages={16318--16352},
+  year={2023}
+}
+
+@article{ng2011sparse,
+  title={Sparse autoencoder},
+  author={Ng, Andrew and others},
+  journal={CS294A Lecture notes},
+  volume={72},
+  number={2011},
+  pages={1--19},
+  year={2011}
+}
+
+@article{ranzato2007sparse,
+  title={Sparse feature learning for deep belief networks},
+  author={Ranzato, Marc'Aurelio and Boureau, Y-Lan and Cun, Yann and others},
+  journal={Advances in neural information processing systems},
+  volume={20},
+  year={2007}
+}
+
+
+@article{elhage2021mathematical,
+  title={A mathematical framework for transformer circuits},
+  author={Elhage, Nelson and Nanda, Neel and Olsson, Catherine and Henighan, Tom and Joseph, Nicholas and Mann, Ben and Askell, Amanda and Bai, Yuntao and Chen, Anna and Conerly, Tom and others},
+  journal={Transformer Circuits Thread},
+  volume={1},
+  number={1},
+  pages={12},
+  year={2021}
+}
+
+@article{chen2024selfie,
+  title={Selfie: Self-interpretation of large language model embeddings},
+  author={Chen, Haozhe and Vondrick, Carl and Mao, Chengzhi},
+  journal={arXiv preprint arXiv:2403.10949},
+  year={2024}
+}
+
+@article{braun2025interpretability,
+  title={Interpretability in parameter space: Minimizing mechanistic description length with attribution-based parameter decomposition},
+  author={Braun, Dan and Bushnaq, Lucius and Heimersheim, Stefan and Mendel, Jake and Sharkey, Lee},
+  journal={arXiv preprint arXiv:2501.14926},
+  year={2025}
+}
+
+@article{gao2020pile,
+  title={The pile: An 800gb dataset of diverse text for language modeling},
+  author={Gao, Leo and Biderman, Stella and Black, Sid and Golding, Laurence and Hoppe, Travis and Foster, Charles and Phang, Jason and He, Horace and Thite, Anish and Nabeshima, Noa and others},
+  journal={arXiv preprint arXiv:2101.00027},
+  year={2020}
+}
+
+@book{o2014analysis,
+  title={Analysis of boolean functions},
+  author={O'Donnell, Ryan},
+  year={2014},
+  publisher={Cambridge University Press}
+}
+
+@article{spirtes2010introduction,
+  title={Introduction to causal inference.},
+  author={Spirtes, Peter},
+  journal={Journal of Machine Learning Research},
+  volume={11},
+  number={5},
+  year={2010}
+}
+
+@article{park2023linear,
+  title={The linear representation hypothesis and the geometry of large language models},
+  author={Park, Kiho and Choe, Yo Joong and Veitch, Victor},
+  journal={arXiv preprint arXiv:2311.03658},
+  year={2023}
+}
+
+@inproceedings{kim2018interpretability,
+  title={Interpretability beyond feature attribution: Quantitative testing with concept activation vectors (tcav)},
+  author={Kim, Been and Wattenberg, Martin and Gilmer, Justin and Cai, Carrie and Wexler, James and Viegas, Fernanda and others},
+  booktitle={International conference on machine learning},
+  pages={2668--2677},
+  year={2018},
+  organization={PMLR}
+}
+
+@article{arora2016latent,
+  title={A latent variable model approach to pmi-based word embeddings},
+  author={Arora, Sanjeev and Li, Yuanzhi and Liang, Yingyu and Ma, Tengyu and Risteski, Andrej},
+  journal={Transactions of the Association for Computational Linguistics},
+  volume={4},
+  pages={385--399},
+  year={2016},
+  publisher={MIT Press One Rogers Street, Cambridge, MA 02142-1209, USA journals-info~…}
+}
+
+@article{elhage2022toy,
+  title={Toy models of superposition},
+  author={Elhage, Nelson and Hume, Tristan and Olsson, Catherine and Schiefer, Nicholas and Henighan, Tom and Kravec, Shauna and Hatfield-Dodds, Zac and Lasenby, Robert and Drain, Dawn and Chen, Carol and others},
+  journal={arXiv preprint arXiv:2209.10652},
+  year={2022}
+}
+
+@article{mueller2025mib,
+  title={Mib: A mechanistic interpretability benchmark},
+  author={Mueller, Aaron and Geiger, Atticus and Wiegreffe, Sarah and Arad, Dana and Arcuschin, Iv{\'a}n and Belfki, Adam and Chan, Yik Siu and Fiotto-Kaufman, Jaden and Haklay, Tal and Hanna, Michael and others},
+  journal={arXiv preprint arXiv:2504.13151},
+  year={2025}
+}

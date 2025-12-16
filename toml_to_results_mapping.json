@@ -1,0 +1,516 @@
+{
+  "toml_mappings": {
+    "configs/EleutherAI_pythia-70m-deduped-0-offset-+1-EleutherAI_the_pile_deduplicated-hook_mlp_out/layer_0.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 0,
+        "target_token_offset": 0,
+        "dict_size": 10
+      },
+      "hashes": { "data": "cf368a8a9fab", "search": "03e6004b4318" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-0-offset-+1-EleutherAI_the_pile_deduplicated-hook_mlp_out/layer_1.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 1,
+        "target_token_offset": 0,
+        "dict_size": 10
+      },
+      "hashes": { "data": "f81d4eda60e6", "search": "f1bc69ad027c" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-0-offset-+1-EleutherAI_the_pile_deduplicated-hook_mlp_out/layer_2.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 2,
+        "target_token_offset": 0,
+        "dict_size": 10
+      },
+      "hashes": { "data": "3ff6264348d2", "search": "2ba2b0e09393" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-0-offset-+1-EleutherAI_the_pile_deduplicated-hook_mlp_out/layer_3.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 3,
+        "target_token_offset": 0,
+        "dict_size": 10
+      },
+      "hashes": { "data": "ea3ab14c5b95", "search": "48a15fae0502" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-0-offset-+1-EleutherAI_the_pile_deduplicated-hook_mlp_out/layer_4.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 4,
+        "target_token_offset": 0,
+        "dict_size": 10
+      },
+      "hashes": { "data": "912b112e19fe", "search": "717f8cfa230d" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-0-offset-+1-EleutherAI_the_pile_deduplicated-hook_resid_post/layer_0.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 0,
+        "target_token_offset": 0,
+        "dict_size": 10
+      },
+      "hashes": { "data": "7ff8e23c2c64", "search": "2707ed6acb31" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-0-offset-+1-EleutherAI_the_pile_deduplicated-hook_resid_post/layer_1.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 1,
+        "target_token_offset": 0,
+        "dict_size": 10
+      },
+      "hashes": { "data": "585d10ec91ea", "search": "266a04d9370d" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-0-offset-+1-EleutherAI_the_pile_deduplicated-hook_resid_post/layer_2.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 2,
+        "target_token_offset": 0,
+        "dict_size": 10
+      },
+      "hashes": { "data": "2e9d329eff16", "search": "50798e77b706" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-0-offset-+1-EleutherAI_the_pile_deduplicated-hook_resid_post/layer_3.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 3,
+        "target_token_offset": 0,
+        "dict_size": 10
+      },
+      "hashes": { "data": "b17b60da6232", "search": "64eccf6bbfe5" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-0-offset-+1-EleutherAI_the_pile_deduplicated-hook_resid_post/layer_4.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 4,
+        "target_token_offset": 0,
+        "dict_size": 10
+      },
+      "hashes": { "data": "9cf96f40d322", "search": "36b86f393c8c" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-0-offset-5-EleutherAI_the_pile_deduplicated-hook_resid_post/layer_0.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 0,
+        "target_token_offset": 0,
+        "dict_size": 10
+      },
+      "hashes": { "data": "76575656b350", "search": "2707ed6acb31" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-0-offset-5-EleutherAI_the_pile_deduplicated-hook_resid_post/layer_1.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 1,
+        "target_token_offset": 0,
+        "dict_size": 10
+      },
+      "hashes": { "data": "08edf65bc7ec", "search": "266a04d9370d" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-0-offset-5-EleutherAI_the_pile_deduplicated-hook_resid_post/layer_2.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 2,
+        "target_token_offset": 0,
+        "dict_size": 10
+      },
+      "hashes": { "data": "a0099f98bee5", "search": "50798e77b706" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-0-offset-5-EleutherAI_the_pile_deduplicated-hook_resid_post/layer_3.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 3,
+        "target_token_offset": 0,
+        "dict_size": 10
+      },
+      "hashes": { "data": "b035ef8f0591", "search": "64eccf6bbfe5" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-0-offset-5-EleutherAI_the_pile_deduplicated-hook_resid_post/layer_4.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 4,
+        "target_token_offset": 0,
+        "dict_size": 10
+      },
+      "hashes": { "data": "9cf96f40d322", "search": "36b86f393c8c" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-1-offset-+1-EleutherAI_the_pile_deduplicated-hook_mlp_out/layer_0.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 0,
+        "target_token_offset": 1,
+        "dict_size": 10
+      },
+      "hashes": { "data": "98c9c59a8c8b", "search": "03e6004b4318" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-1-offset-+1-EleutherAI_the_pile_deduplicated-hook_mlp_out/layer_1.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 1,
+        "target_token_offset": 1,
+        "dict_size": 10
+      },
+      "hashes": { "data": "c3375f9a8e41", "search": "f1bc69ad027c" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-1-offset-+1-EleutherAI_the_pile_deduplicated-hook_mlp_out/layer_2.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 2,
+        "target_token_offset": 1,
+        "dict_size": 10
+      },
+      "hashes": { "data": "fdd2477d095f", "search": "2ba2b0e09393" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-1-offset-+1-EleutherAI_the_pile_deduplicated-hook_mlp_out/layer_3.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 3,
+        "target_token_offset": 1,
+        "dict_size": 10
+      },
+      "hashes": { "data": "ca65243993c8", "search": "48a15fae0502" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-1-offset-+1-EleutherAI_the_pile_deduplicated-hook_mlp_out/layer_4.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 4,
+        "target_token_offset": 1,
+        "dict_size": 10
+      },
+      "hashes": { "data": "841b3ac9225f", "search": "717f8cfa230d" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-1-offset-+1-EleutherAI_the_pile_deduplicated-hook_resid_post/layer_0.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 0,
+        "target_token_offset": 1,
+        "dict_size": 10
+      },
+      "hashes": { "data": "35b31e9353cd", "search": "2707ed6acb31" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-1-offset-+1-EleutherAI_the_pile_deduplicated-hook_resid_post/layer_1.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 1,
+        "target_token_offset": 1,
+        "dict_size": 10
+      },
+      "hashes": { "data": "8da364b87072", "search": "266a04d9370d" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-1-offset-+1-EleutherAI_the_pile_deduplicated-hook_resid_post/layer_2.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 2,
+        "target_token_offset": 1,
+        "dict_size": 10
+      },
+      "hashes": { "data": "cb9b8ae90afd", "search": "50798e77b706" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-1-offset-+1-EleutherAI_the_pile_deduplicated-hook_resid_post/layer_3.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 3,
+        "target_token_offset": 1,
+        "dict_size": 10
+      },
+      "hashes": { "data": "23e504af98b7", "search": "64eccf6bbfe5" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-1-offset-+1-EleutherAI_the_pile_deduplicated-hook_resid_post/layer_4.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 4,
+        "target_token_offset": 1,
+        "dict_size": 10
+      },
+      "hashes": { "data": "18ce3edcee76", "search": "36b86f393c8c" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-1-offset-+2-EleutherAI_the_pile_deduplicated-hook_resid_post/layer_0.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 0,
+        "target_token_offset": 1,
+        "dict_size": 2
+      },
+      "hashes": { "data": "0084435e2b29", "search": "2707ed6acb31" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-1-offset-+2-EleutherAI_the_pile_deduplicated-hook_resid_post/layer_1.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 1,
+        "target_token_offset": 1,
+        "dict_size": 2
+      },
+      "hashes": { "data": "49e1bfb7067a", "search": "266a04d9370d" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    },
+    "configs/EleutherAI_pythia-70m-deduped-1-offset-+2-EleutherAI_the_pile_deduplicated-hook_resid_post/layer_2.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 2,
+        "target_token_offset": 1,
+        "dict_size": 10
+      },
+      "hashes": { "data": "a93e3cdd8af1", "search": "50798e77b706" },
+      "directories": {
+        "directions": "outputs/directions_a93e3cdd8af1",
+        "results": "outputs/results_a93e3cdd8af1"
+      },
+      "status": "partial",
+      "last_updated": "2025-08-13T13:28:57.729293",
+      "completeness_details": ["directions", "results"]
+    },
+    "configs/EleutherAI_pythia-70m-deduped-1-offset-+2-EleutherAI_the_pile_deduplicated-hook_resid_post/layer_3.toml": {
+      "config_summary": {
+        "model_name": "EleutherAI/pythia-70m-deduped",
+        "layer_cutoff": 3,
+        "target_token_offset": 1,
+        "dict_size": 2
+      },
+      "hashes": { "data": "679898e36bbe", "search": "64eccf6bbfe5" },
+      "directories": {},
+      "status": "no_results",
+      "last_updated": null,
+      "completeness_details": []
+    }
+  },
+  "orphaned_directories": [
+    "directions_014433f14f16",
+    "directions_266a6369ea6d",
+    "directions_2db265b5f085",
+    "directions_3bf0564337bd",
+    "directions_440580e8f3c6",
+    "directions_533b57edf711",
+    "directions_7322679df82a",
+    "directions_b43dd4d5d7ee",
+    "directions_c1cf4ca67039",
+    "directions_cd5b19253aa9",
+    "directions_cde2a02cc154",
+    "directions_feec49d4d62c",
+    "results_010cafcbf353",
+    "results_014433f14f16",
+    "results_0802697bc175",
+    "results_08b2f24bf275",
+    "results_0b025f333884",
+    "results_0cb5b9602e09",
+    "results_0fbc4545b8a6",
+    "results_1184a83f5675",
+    "results_12c75890173d",
+    "results_1315020e0f66",
+    "results_143f1160488b",
+    "results_1479ac0bb7b3",
+    "results_15b0f0a549b1",
+    "results_17fab618ff1d",
+    "results_1ce59bd83621",
+    "results_1e426697533c",
+    "results_230f47672750",
+    "results_27b5156110c3",
+    "results_2db265b5f085",
+    "results_344ee314a73b",
+    "results_3693c0bdf9a1",
+    "results_37e800a26b60",
+    "results_3bf0564337bd",
+    "results_3ed49f394f32",
+    "results_3f2a15464c26",
+    "results_3f89c0eccaf0",
+    "results_440580e8f3c6",
+    "results_48f2b38f3349",
+    "results_4b37648c6af6",
+    "results_4e2690712c50",
+    "results_533b57edf711",
+    "results_542391d2fbc6",
+    "results_63bc5826189b",
+    "results_6672d189b9de",
+    "results_679e57c99791",
+    "results_6919858c5aa4",
+    "results_6ae1b4618553",
+    "results_7322679df82a",
+    "results_74b83d2789ef",
+    "results_757e8a1b3892",
+    "results_77ee4f2ca8ad",
+    "results_794eb8b48558",
+    "results_7a07d7aba67a",
+    "results_7b6b86944d9c",
+    "results_7ba69a3521f7",
+    "results_7c56095dda9c",
+    "results_867bbc77d5bf",
+    "results_8a2bc97b520c",
+    "results_8b93d6fea0b1",
+    "results_8bf4f4608ab7",
+    "results_9039de041ede",
+    "results_90dbdfb215e5",
+    "results_9224af615f73",
+    "results_95f35adeabab",
+    "results_9ab2f1f774f9",
+    "results_9ef5b4f50d98",
+    "results_a6c0276769ba",
+    "results_a96eb9f790f4",
+    "results_ad27d18a60ab",
+    "results_b2635a3a4628",
+    "results_b4176e8ee9a0",
+    "results_b43dd4d5d7ee",
+    "results_b5304494580d",
+    "results_b6b4c0749b0b",
+    "results_b6ff67661a36",
+    "results_b781229bb881",
+    "results_b841fd2988a0",
+    "results_ba8532c7f7c5",
+    "results_baebc6060e1c",
+    "results_bd24161e6145",
+    "results_c1cf4ca67039",
+    "results_c31f49fdf3ca",
+    "results_c33de16afdc6",
+    "results_c4eae26fd194",
+    "results_c9c79cc14fa9",
+    "results_cb1d901212b4",
+    "results_cb663174509f",
+    "results_cd5b19253aa9",
+    "results_cde120fdbaaa",
+    "results_cde2a02cc154",
+    "results_d04889a140b0",
+    "results_d404985edc9d",
+    "results_d49eb52e300a",
+    "results_dacefe070c01",
+    "results_df20f4d083d0",
+    "results_e267462550e0",
+    "results_e284052d80d6",
+    "results_e40578ca0320",
+    "results_e40f74741243",
+    "results_e5a64d32d94f",
+    "results_e6a81f562afd",
+    "results_ebabdbc63694",
+    "results_ec74bc59e5dd",
+    "results_ece316a1f5b7",
+    "results_ed236bf791e0",
+    "results_edabb7385de2",
+    "results_f2402ca3ee90",
+    "results_fa9a1d2c3fb0",
+    "results_febcc587afeb",
+    "sae_faithfulness_8da364b87072",
+    "search_cd4f9210518d"
+  ],
+  "summary_statistics": {
+    "total_tomls": 29,
+    "total_directories": 115,
+    "tomls_with_results": 1,
+    "tomls_complete": 0,
+    "tomls_partial": 1,
+    "tomls_no_results": 28,
+    "directories_by_type": {
+      "directions": 13,
+      "results": 100,
+      "sae": 1,
+      "search": 1
+    },
+    "orphaned_count": 0
+  },
+  "generated_at": "2025-08-13T15:13:13.531486",
+  "base_directory": "/home/lev/code/research/ai/FourierFeaturesIsMechInterp"
+}

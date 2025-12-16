@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>My Typst Blog Post</title>
+
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+		<link rel="stylesheet" href="styles.css">
+	</head>
+	<body>
+
+		<main>
+			<article>
+				<div id="content-placeholder"></div>
+
+				<script>
+					fetch('blog.html')
+						.then(response => response.text())
+						.then(html => {
+							document.getElementById('content-placeholder').innerHTML = html;
+							// Restore scroll position
+							var scrollpos = sessionStorage.getItem('scrollpos');
+							if (scrollpos) {
+								window.scrollTo(0, parseInt(scrollpos, 10));
+								sessionStorage.removeItem('scrollpos');
+							}
+							initIFrame()
+						})
+						.catch(error => console.error('Error loading HTML:', error));
+
+					// Save scroll position
+					window.onbeforeunload = function(e) {
+						sessionStorage.setItem('scrollpos', window.scrollY);
+					};
+				</script>
+			</article>
+		</main>
+
+		<footer>
+			<p>&copy; 2025 Your Name. Made with ❤️ and Typst.</p>
+		</footer>
+		<script src="script.js" type="text/javascript" defer>
+		</script>
+
+	</body>
+</html>
+
