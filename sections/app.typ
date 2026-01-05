@@ -8,29 +8,29 @@
 We now prove the lemma in #ref(<subsec:sensfeat>), which states the following:
 #lemmaH[
   Fix some $s in RR^dEmb$ with non-zero norm.
-  For any $x in RR^dEmb$, $x' = MICS(x, s, alpha)$,
+  For any $x in RR^dEmb$, $x' = "mix"(x, s, alpha)$,
   $||x' - x||$ is minimal for all possible $x'$ such that $cos(x', s) = alpha$.
 ]
 
 #proof[
   Let $s$ be a unit vector (without loss of generality, since we can normalize).
   The constraint $cos(x', s) = alpha$ means $angle.l x', s angle.r = alpha ||x'||$.
-  
+
   We can decompose any vector $x'$ as $x' = c s + u$ where $u perp s$.
   Then $angle.l x', s angle.r = c ||s||^2 = c$ (since $s$ is unit), so our constraint becomes $c = alpha ||x'||$.
-  
+
   Since $||x'||^2 = c^2 + ||u||^2$, we have $||x'||^2 = alpha^2 ||x'||^2 + ||u||^2$.
   Solving: $||x'||^2 (1 - alpha^2) = ||u||^2$, so $||x'|| = frac(||u||, sqrt(1 - alpha^2))$.
-  
+
   Therefore $c = alpha ||x'|| = frac(alpha ||u||, sqrt(1 - alpha^2))$.
-  
+
   Now, $||x' - x||^2 = ||c s + u - x||^2$. Decomposing $x = angle.l x, s angle.r s + x_perp$ where $x_perp perp s$:
   $||x' - x||^2 = ||(c - angle.l x, s angle.r) s + (u - x_perp)||^2 = (c - angle.l x, s angle.r)^2 + ||u - x_perp||^2$.
-  
+
   To minimize this, we set $u = x_perp$ (minimizing the second term), giving us:
   $||x' - x||^2 = (c - angle.l x, s angle.r)^2$ where $c = frac(alpha ||x_perp||, sqrt(1 - alpha^2))$.
-  
-  This yields the MICS formula: $x' = frac(alpha ||x_perp||, sqrt(1 - alpha^2)) s + x_perp$ with $x_perp = x - frac(angle.l x\, s angle.r, ||s||^2) s$.
+
+  This yields the mixing formula: $x' = frac(alpha ||x_perp||, sqrt(1 - alpha^2)) s + x_perp$ with $x_perp = x - frac(angle.l x\, s angle.r, ||s||^2) s$.
 ]
 
 
@@ -44,7 +44,7 @@ We find these parameters to work decently well #footnote[
   We found this to be necessary to ensure that the discovered features are not too similar to each other.
 ], but we note that they are not necessarily optimal.
 
-We fix the normalization penalty to $epsNorm = EPSNORM$ and the similarity penalty to $epsSim = EPSSIM$.
+We fix the normalization penalty to $lamNorm = EPSNORM$ and the similarity penalty to $lamSim = EPSSIM$.
 We use standard AdamW parameters of $beta_1 = 0.9, beta_2 = 0.999$ and weight decay $0.01$ with a learning rate of $1e-3$.
 
 #let NITS = "2,000"
@@ -107,8 +107,8 @@ We use a mini-batch size of $32$ and a maximum sequence length of $150$ tokens.
 #figure(
   image("../figs/SeSa2b5t0F3Pos.png"),
   caption: [
-    $TS_(2 rArr 5)^0$, Feature 3 Positive.\
-    _Explanation_: Joining punction/ words used to mark ranges or spans—especially between dates, seasons or numeric intervals
+    $cal(S)_(2 rArr 5)^0$, Feature 3 Positive.\
+    _Explanation_: Joining punctuation and words marking ranges or spans—especially between dates, seasons, or numeric intervals
   ],
 )
 
@@ -116,16 +116,16 @@ We use a mini-batch size of $32$ and a maximum sequence length of $150$ tokens.
 #figure(
   image("../figs/SeSa1b5t0F3Pos.png"),
   caption: [
-    $TS_(1 rArr 5)^0$, Feature 1 Positive.\
-    _Explanation_: Intermediate “.” for proper name abbreviation (e.g. N.Y, Nov., J., M.D.)
+    $cal(S)_(1 rArr 5)^0$, Feature 1 Positive.\
+    _Explanation_: Intermediate "." for proper name abbreviation (e.g. N.Y, Nov., J., M.D.)
   ],
 )
 
 #figure(
   image("../figs/SeSa0b1t11Pos.png"),
   caption: [
-    $TS_(1 rArr 2)^1$, Feature 5 Positive.\
-    _Explanation_: Tail end of deeply nested bracketed constructs—i.e. runs of consecutive closing delimiters
+    $cal(S)_(1 rArr 2)^1$, Feature 5 Positive.\
+    _Explanation_: Tail end of deeply nested bracketed constructs—runs of consecutive closing delimiters
   ],
 )
 
@@ -151,7 +151,7 @@ An example explanation prompt is as follows:
 \
 #quote([
   \
-  TODO
+  Example: "For each sample, identify the most relevant tokens and explain the feature."
   \
 ])
 
@@ -173,7 +173,7 @@ To generate our faithfulness messages, we use the following system prompt:
 Then, our main prompt simply passes in a potential explanation. For example,
 
 #quote([
-  \ AAA
+  \ "Tokens that appear at the beginning of sentences or after punctuation marks."
   \
 ])
 
@@ -200,6 +200,6 @@ Then, our main prompt simply passes in a potential explanation. For example,
     to the SAE features.
     The error bars represent a 95% confidence interval for the faithfulness scores.
 
-    Notably, negative features do not seem to be as interpretable as the positive features, as they have a lower faithfulness score. Human evaluation of the negative features seems to confirm thisas well.
+    Notably, negative features do not seem to be as interpretable as the positive features, as they have a lower faithfulness score. Human evaluation of the negative features seems to confirm this as well.
   ],
 )<fig:faithfulnessNeg>

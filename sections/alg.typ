@@ -10,21 +10,21 @@
 
 
 = How to Find Features <sec:alg>
-We use gradient ascent to find features with high sensitivity scores, with a norm penalty $epsNorm$ to stay on the unit sphere:
+We use gradient ascent to find features with high sensitivity scores. A norm penalty $lamNorm$ encourages solutions to stay on the unit sphere:
 $
-  J(s) = [1 - epsNorm dot (||s|| - 1)^2] dot TS(s)
+  J(s) = [1 - lamNorm dot (||s|| - 1)^2] dot cal(S)(s)
 $
-We use AdamW and iterate until convergence.
+We optimize with AdamW until convergence.
 
-To find multiple features, we add a similarity penalty to previously found features $S$:
-- Start with an empty set of features $S = emptyset$.
-- For each new feature we:
-  - Start with a random vector $s$ with norm $1$
-  - If $|S| > 0$, calculate an overlap penalty $P_"sim"(s)$ with the features in $S$. By, setting
-    $v_i = min (0, cos(s, s_i)^2)$ and then letting
+To find multiple diverse features, we add a similarity penalty to avoid duplicates. Given previously found features $S$:
+- Start with an empty set $S = emptyset$.
+- For each new feature:
+  - Initialize a random unit vector $s$
+  - If $|S| > 0$, compute an overlap penalty $P_"sim"(s)$ with existing features. Setting
+    $v_i = min (0, cos(s, s_i)^2)$, we define
     $ P_"sim"(s) = sum_(s_i in S) "softmax"(v_i) dot v_i $
-  - Use stochastic gradient ascent to maximize the objective function:
-    $ J(s) = (1 - epsSim P_"sim"(s)) dot TS(s) - epsNorm dot (||s|| - 1.0)^2 $
+  - Maximize the objective:
+    $ J(s) = (1 - lamSim P_"sim"(s)) dot cal(S)(s) - lamNorm dot (||s|| - 1.0)^2 $
 
-For a full description of the algorithm, see #ref(<alg:findSS>)#htmlswitch([.], [ within #ref(<app:alg>).])
+For the full algorithm, see #ref(<alg:findSS>)#htmlswitch([.], [ within #ref(<app:alg>).])
 

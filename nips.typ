@@ -1,4 +1,3 @@
-#import "@preview/defined:0.1.0": *
 #import "./commands/main_commands.typ": *
 #import "./custom_commands.typ": *
 #import "@preview/bloated-neurips:0.7.0": neurips2025

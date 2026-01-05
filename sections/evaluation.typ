@@ -65,7 +65,7 @@ We compare 100 SAE features to 100 random features on Pythia-70M. As #ref(<fig:s
     [
       Comparing the sensitivity score of SAE features to random features.
       We compute the sensitivity score from the SAE layer to the next layer with 0 token offset.
-      I.e. for layer $i$ we compute $TS_(i rArr i + 1)^0$.
+      I.e. for layer $i$ we compute $cal(S)_(i rArr i + 1)^0$.
     ],
     position: bottom,
   ),

@@ -10,23 +10,25 @@ Two main approaches have emerged: circuit analysis and sparse autoencoders.
 Circuit analysis @hsuEfficientAutomatedCircuit2025 @lieberumDoesCircuitAnalysis2023a @geigerCausalAbstractionTheoretical2025 identifies computational circuits underlying specific behaviors, but provides task-specific rather than global understanding of the model.
 
 Sparse autoencoders (SAEs) @ranzato2007sparse @ng2011sparse @cunningham2023sparse discover features in model activations.
-However, they require a sparsity assumption that may not hold, involve ad-hoc techniques (transcoders, feature splitting), and as Peng et al. @Peng2025Use show, underperform on known concepts.
+SAEs have been remarkably successful, but rely on specific assumptions:
+- A sparsity prior that may not hold for all model components
+- Reconstruction-based training, which may not directly optimize for interpretability
+Our work explores an alternative based on intervention sensitivity, complementing rather than replacing SAE-based approaches.
 // See https://transformer-circuits.pub/2025/attribution-graphs/methods.html#limitations-abstraction-level
 
 
 == Our Contributions
-We propose an intervention-based approach to feature discovery with a new metric: the _sensitivity score_, which measures how much a feature changes downstream activations.
+We propose an intervention-based approach to feature discovery with a new metric: the _sensitivity score_, which measures how much a feature direction changes downstream activations.
 
 Our key assumptions are:
 + _Sensitivity axiom_: Features influence the model's internal activations in a predictable way.
-+ _Relative norm hypothesis_: Feature presence is measured by cosine similarity to activations.
++ _Cosine-based feature weights_: Feature presence is measured by cosine similarity to activations.
 
-The second assumption differs from the linear representation hypothesis @park2023linear @kim2018interpretability @arora2016latent @cunningham2023sparse, which uses inner products.
-Cosine similarity naturally accounts for layer normalization in modern architectures.
+The second assumption builds on the linear representation hypothesis @park2023linear @kim2018interpretability @arora2016latent, using cosine similarity rather than inner products. This choice is natural for models with layer normalization, where relative magnitudes are more meaningful than absolute values.
 
-We derive a gradient-based algorithm for finding high-sensitivity features and evaluate on Pythia-70M @biderman2023pythia @cunningham2023sparse.
+Our greedy, sequential algorithm relates to matching pursuit @mallat1993matching and other sparse dictionary learning methods, but optimizes for downstream sensitivity rather than reconstruction. We present preliminary results on Pythia-70M @biderman2023pythia.
 
-The paper proceeds as follows: #ref(<sec:prelims>) introduces notation. #ref(<sec:axiom>) presents our axiomatic framework. #ref(<sec:alg>) describes the algorithm. #ref(<sec:found>) evaluates on Pythia-70M. #ref(<sec:comp>) compares to SAEs.
+The paper proceeds as follows: #ref(<sec:prelims>) introduces notation. #ref(<sec:axiom>) presents our framework. #ref(<sec:alg>) describes the algorithm. #ref(<sec:found>) evaluates on Pythia-70M. #ref(<sec:comp>) compares to SAEs.
 
 //In #ref(<sec:prelims>), we go over some basic notation and preliminaries in defining "layer-by-layer" language models (a super-set of transformers).
 //In #ref(<sec:axiom>), we provide our axiomatic description of mechanistic interpretability as well as how we define "interpretable" vectors.

@@ -1,7 +1,6 @@
 #import "../commands/main_commands.typ": *
 #import "../custom_commands.typ": *
 
-// TODO: need to fix this!
 #show: eqrules
 
 #if ishtml == false {
@@ -37,8 +36,8 @@ This axiom is standard in mechanistic interpretability. Our novel contributions 
   For example, if $f_k$ is a feature added in by $ModelL(a)$, then we assume that a downstream activation $x^((b))$ is influenced by $f_k$.
 ]
 
-Unlike the linear representation hypothesis @park2023linear @kim2018interpretability @arora2016latent, which uses inner products, we use cosine similarity—naturally accounting for normalization layers:
-#axiomH(title: [Relative Norm Hypothesis])[
+Building on the linear representation hypothesis @park2023linear @kim2018interpretability @arora2016latent, we use cosine similarity instead of inner products. This choice is natural for modern architectures with layer normalization, where relative magnitudes matter more than absolute values:
+#axiomH(title: [Cosine Feature Representation])[
   A feature is a _unit_ vector $s in RR^dEmb$, and its "weight" is the _cosine similarity_ between $s$ and the residual stream.
 ]
 
@@ -89,11 +88,7 @@ We now formalize these axioms.
     #box(inset: (x: 1em))[
       #figure(
         caption: [
-          //An illustration of our notation in a similar manner to #ref(<fig:model>).
-          An illustration of $TS_(a rArr b-1)^2 (s)$ when $mix$ is the addition function.
-          //$y_i^((a))$ represents the $i$-th token after the $a$-th layer with vector $s$ added in.
-          //Then, $y_(i + 2)^((b - 1))$ represents the $i + 2$-th token before the $b$-th layer.
-          //So, if we are looking at $TS_(a rArr b)^2(s)$, then we are looking at the average effect of adding $s$ into the $i$-th token after the $a$-th layer on the $i + 2$-th token before the $b$-th layer.
+          An illustration of $cal(S)_(a rArr b-1)^2 (s)$ when the mixing function adds $s$ to the activation.
         ],
         [
           #frameOriginal(
@@ -109,76 +104,104 @@ We now formalize these axioms.
 
 Sensitivity scores measure how much the output changes on average when we intervene on a feature.
 
-#definitionH(title: "Sensitivity Objective")[
-  For interventions and pseudo-distance $PD : RR times RR -> RR_(>= 0)$, input $x$, and function $f : RR^d -> RR^m$, define the treatment objective as $ TO(x, s, alpha) = PD(f(x), f(mix(x, s), alpha)). $
-  where $mix in MIX$ is a function which takes in an input $x$, a vector $s$ and a scalar $alpha in [0, 1]$,
-  and returns a new input, such as by adding $alpha dot s$ to $x$.
-  The "feature" is represented by $s$ and $alpha$ represents the "amount" of the feature to mix into the input.
+#definitionH(title: "Sensitivity Score")[
+  Given a distance function $d : RR^m times RR^m -> RR_(>= 0)$, a dataset $calD subset.eq RR^d$, and a model $f : RR^d -> RR^m$, the sensitivity score measures how much an intervention changes the output:
+  $ cal(S)(s) = limits(EE)_(x in calD, alpha in [0, beta]) [d(f(x), f("mix"(x, s, alpha)))]. $
+  Here $"mix"(x, s, alpha)$ is a mixing function that combines input $x$ with feature direction $s$ at strength $alpha in [0, 1]$.
+  The scalar $beta$ bounds the intervention strength.
 ]
 
-#definitionH(title: "Sensitivity Scores")[
-  For interventions and pseudo-distance $PD : RR times RR -> RR_(>= 0)$, dataset $calD subset.eq RR^d$, and function $f : RR^d -> RR^m$, define the treatment score as $ TS(s) = limits(EE)_(x in calD, alpha in [0, beta]) [PD(f(x), f(mix(x, s, alpha)))]. $
-  where $mix in MIX$ and $beta in [0, 1]$ is a scalar which determines the maximum amount of the feature to mix into the input.
+We visualize this in #ref(<fig:notationTS>). The key question is: how should the mixing function combine $x$ and $s$?
+
+#definitionH(title: "Minimal Mixing Function")[
+  We define $"mix"(x, s, alpha)$ to produce a vector with cosine similarity $alpha$ to feature $s$ while minimally perturbing $x$:
+  $
+    "mix"(x, s, alpha) = c dot s + x_perp
+  $
+  where $x_perp = x - "proj"_s (x)$ is the component of $x$ orthogonal to $s$, and
+  $
+    c = frac(alpha dot ||x_perp||, ||s|| sqrt(1 - alpha^2)).
+  $
 ]
 
-We provide a visualization of our notation in #ref(<fig:notationTS>).
-
-#definitionH(title: "Minimally Invasive Cosine Setting (MICS)")[
-  For a vector $s$ and a scalar $alpha in [0, 1]$, define the minimally invasive mixing function, $MICS$, as:
-  $
-    MICS(x, s, alpha) = c dot s + x_perp
-  $
-  where
-  $
-    c = frac(alpha dot ||x_perp||, ||s|| sqrt(1 - alpha^2)) " and "
-    x_perp = x - "proj"_s (x) = x - frac(angle.l x \, s angle.r, ||s||) dot s
-  $
-]
-MICS satisfies a key optimality property:
+This mixing function is optimal in a precise sense:
 #lemmaH[
-  For any $x in RR^dEmb$ and unit $s$, $MICS(x, s, alpha)$ achieves the minimal $||x' - x||$ among all $x'$ with $cos(x', s) = alpha$.
+  For any $x in RR^dEmb$ and unit vector $s$, the function $"mix"(x, s, alpha)$ achieves the minimal perturbation $||x' - x||$ among all $x'$ satisfying $cos(x', s) = alpha$.
 ]
-Proof in #ref(<app:missing-proof>). We justify MICS via the relative norm hypothesis in the next subsection.
+Proof in #ref(<app:missing-proof>). This choice is natural given our cosine-based feature representation: the mixing function sets the feature's weight to exactly $alpha$.
 
-For the pseudo-distance, we use cosine similarity:
-#definitionH(title: "Cosine Similarity Pseudo-Distance")[
-  For vectors $a, b in RR^dEmb$, define the cosine similarity pseudo-distance as:
+For the distance function, we use cosine similarity:
+#definitionH(title: "Cosine Distance")[
+  For vectors $a, b in RR^dEmb$:
   $
-    PD(a, b) = (1 - cos(a, b)) / 2 " where " cos(a, b) = frac(angle.l a\, b angle.r, ||a|| ||b||).
+    d(a, b) = (1 - cos(a, b)) / 2.
   $
 ]
 
-Other pseudo-distances are possible; we use cosine similarity as it aligns with the relative norm hypothesis (#ref(<subsec:relnorm>)).
+Other distance functions are possible; we use cosine similarity to align with our cosine-based feature representation.
 
-#h3([Final Sensitivity Scores])
-With our mixing function and pseudo-distance defined, we specify the sensitivity score used throughout this work.
-Here $t$ is the token offset, $a$ is the intervention layer, and $b$ is the target layer:
+#h3([Attempt One: Sensitivity Score])
+In our first attempt, we define the sensitivity score to measure how much intervening on a feature at layer $a$ affects the model's output where 
+the score depends on three parameters, the intervention layer $a$, the target layer $b$, the token offset $t$. 
+Formally,
 $
-  &TS_(a rArr b)^t (s) &= Expec_(x in OO^nctx, i in [nctx], alpha in [0, 2/3]) [cos(x^((b))_(i + t), y^((b))_(i + t))]
+  cal(S)_(a rArr b)^t (s) = Expec_(x in OO^nctx, i in [nctx], alpha in [0, 2/3]) [cos(x^((b))_(i + t), y^((b))_(i + t))]
 $<eq:tsscore>
-where $y^((a))_j = x^((a))_j$ for $j != i$ and $y^((a))_i = MICS(x^((a))_i, s, alpha)$.
+Here $y$ is identical to $x$ except at position $i$ of layer $a$, where we apply the mixing function: $y^((a))_i = "mix"(x^((a))_i, s, alpha)$.
 
+Unfortunately, this definition has a major flaw, what we term the "negative feature" problem.
+#TODO[move part from below up here and show picture]
 
-
-== The Relative Norm Hypothesis <subsec:relnorm>
-We now formalize and justify the relative norm hypothesis.
-#definitionH(title: "Relative Norm Hypothesis")[
-  A feature is a _unit_ vector $s in RR^dEmb$ at layer $a$. Its weight is the _cosine similarity_ to the residual stream:
+#h3([Solving the Negative Feature Problem: Directional Sensitivity Score])
+In order to solve the negative feature problem, we modify the sensitivity score to measure the change in output activation, conditioned on the feature not being present in the input.
+Formally,
+$
+cal(S)_(a rArr b-)^t (s) = Expec_(x in calY, i in [nctx], alpha in [0, 2/3]) [d(x^((b))_(i + t), y^((b))_(i + t)) | cos(x^((a))_i, s) < 0]
+$
+where
+$
+calY = {|cos(s, y)| < eps_"check" | y in calD}.
+$
+We can also define a "soft" variant of this score using a weighting function instead of a hard cutoff #footnote[
+  We will use the soft variant in practice as we can perform gradient-based optimization over it.
+].
+#definitionH(title: "Directional Sensitivity Score")[
+  Given a weighting function $w : RR -> RR_(>= 0)$, we define the directional sensitivity score as
   $
-    FS(x^((a)), s) = cos(x^((a)), s) = frac(angle.l x^((a))\, s angle.r, ||x^((a))||).
+    cal(S)_(a rArr b-)^t (s) = EE_(x in calY', i in [nctx], alpha in [0, 2/3]) [w(cos(x^((a))_i, s)) dot d(x^((b))_(i + t), y^((b))_(i + t))].
   $
 ]
-This justifies MICS: it sets the feature score to exactly $alpha$.
+where $calY'$ consists of samples from $x in calD$ weighted and normalized by the sum of $exp(-cos^2(x^((a))_i, s))$.
+Formally, for a sampled set $calX subset.eq calD$,
+$
+calY' = {x in calX} "with probability" frac(exp(-cos^2(x^((a))_i, s)), sum_(x' in calX) exp(-cos^2(x'^((a))_i, s))).
+$
+
+#TODO[expectations should be over dataset + token positions + alpha]
+#TODO[define $eps_"check"$]
 
 
 
-#h3([Justification of the Relative Norm Hypothesis])
-The relative norm hypothesis is more natural for models with layer/RMS normalization.
-Consider the linear hypothesis: if $angle.l y, s angle.r = angle.l y', s angle.r$, both activations contain the same "amount" of feature $s$.
-But if $||y'|| = 10 ||y||$, then after RMS normalization ($tilde(y) = y / ||y||$), the feature score for $s$ is 10× lower in $tilde(y')$ than $tilde(y)$.
+== Justification for Cosine Similarity <subsec:relnorm>
+We now justify our choice of cosine similarity for measuring feature presence.
+#definitionH(title: "Feature Weight")[
+  A feature is a _unit_ vector $s in RR^dEmb$ at layer $a$. Its weight in activation $x^((a))$ is the _cosine similarity_:
+  $
+    "weight"(x^((a)), s) = cos(x^((a)), s) = frac(angle.l x^((a))\, s angle.r, ||x^((a))||).
+  $
+]
+This justifies our mixing function: it sets the feature weight to exactly $alpha$.
 
-This also explains feature sparsity without assuming it.
-With nearly-orthogonal features ($angle.l s_i, s_j angle.r <= 0.01$) and a presence threshold of $cos(x, s_i) > 0.2$, basic linear algebra shows at most ~30 features can be simultaneously present—sparsity emerges from geometry.
+
+
+#h3([Why Cosine Over Inner Products?])
+Cosine similarity is more natural than inner products for models with layer normalization (LayerNorm, RMSNorm).
+Consider using inner products: if $angle.l y, s angle.r = angle.l y', s angle.r$, both activations would have the same "amount" of feature $s$.
+But if $||y'|| = 10 ||y||$, after RMS normalization ($tilde(y) = y / ||y||$), the effective feature strength in $tilde(y')$ is 10× lower than in $tilde(y)$. Cosine similarity accounts for this automatically.
+
+#h3([Sparsity from Geometry])
+This formulation also explains feature sparsity without assuming it.
+With nearly-orthogonal features ($angle.l s_i, s_j angle.r <= 0.01$) and a presence threshold of $cos(x, s_i) > 0.2$, basic linear algebra shows at most ~30 features can be simultaneously present. Sparsity emerges from the geometry of high-dimensional spaces, not as an external assumption.
 
 //== Checking the Existence of a Features
 //Our feature is found as an intervention on the residual stream by adding in some vector $s$ to the $i$-th token in the $a$-th layer.

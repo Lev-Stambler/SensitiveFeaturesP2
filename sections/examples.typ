@@ -15,21 +15,25 @@ See #ref(<sec:pythia-params>) for hyperparameters.
 
 == Unintended Consequence: Removing Features <subsec:remove-feature>
 Our algorithm sometimes finds directions $arr(s)$ that _remove_ rather than add a feature.
-Since MICS sets $cos(y, arr(s)) = alpha$, if the true feature is $-arr(s)$, applying $MICS(arr(x), arr(s), alpha)$ removes that feature—yet still achieves high sensitivity.
+Since the mixing function sets $cos(y, arr(s)) = alpha$, if the true feature is $-arr(s)$, applying $"mix"(arr(x), arr(s), alpha)$ removes that feature—yet still achieves high sensitivity.
 
-We handle this by testing both $arr(s)$ and $-arr(s)$, calling them "positive" and "negative" features respectively.
+*Why this happens:* Our sensitivity objective is symmetric—removing an important feature from the residual stream changes downstream activations just as much as adding one. The optimization finds whichever direction produces larger gradients first, which may be the removal direction if that feature is already present in the training data.
+
+*Our workaround:* We test both $arr(s)$ and $-arr(s)$, calling them "positive" and "negative" features respectively. This doubles evaluation cost but ensures we capture the interpretable direction.
+
+*Implications:* This symmetry issue suggests our formulation may need refinement. Future work could break this symmetry by incorporating feature presence constraints or asymmetric objectives.
 
 #let highlighted(x) = box(fill: yellow, text(fill: red, x))
 
 #figure(
   //htmlswitch([TODO], [TODO]),
   box(stroke: 1pt, radius: 10%, inset: (y: 1em, x: 1em), align(left)[
-    $TS_(2 rArr 4)^(1)$ Feature 9 Positive:
+    $cal(S)_(2 rArr 4)^(1)$ Feature 9 Positive:
       - #highlighted([Recent]) advances in understanding...
       - #highlighted[Given] the current rise in abuse of 3,4-methylenedioxymethamphetamine...
       - #highlighted[For] several years, Samsung Electronic has introduced its newest flagship...
 
-    $TS_(2 rArr 4)^(1)$ Feature 9 Negative:
+    $cal(S)_(2 rArr 4)^(1)$ Feature 9 Negative:
       - Cyber Monday Update at Half#highlighted[-]timeCyber Monday 2014 is approaching half#highlighted[-]time...
       - ...Puroland is an approximately half#highlight[-]hour train ride from Shinjuku Station.
       - ...investigate change in nursing stress, burnout, self#highlight[-]compassion, mindfulness, and...
@@ -59,8 +63,7 @@ Due to compute constraints, we discover 10 features per configuration (vs. thous
         )
       ],
       caption: [
-        $TS_(2 rArr O)^0:$ A feature from layer $2$ of the Pythia 70M model with $0$ token offset.
-        AAAhhK
+        $cal(S)_(2 rArr O)^0:$ A feature from layer $2$ of the Pythia 70M model with $0$ token offset.
       ],
     )
   ]
@@ -77,27 +80,27 @@ Due to compute constraints, we discover 10 features per configuration (vs. thous
             columns: (auto, auto, auto),
             inset: 10pt,
             align: horizon,
-            table.header([*Score Type*], [*Feature*], [*Description*]), 
+            table.header([*Score Type*], [*Feature*], [*Description*]),
 
-            [$TS_(0 rArr 1)^1$ ],
+            [$cal(S)_(0 rArr 1)^1$ ],
             [1 positive],
-            [Tail end of deeply nested bracket constructions--i.e. runs of consecutive closing delimiters],
+            [Tail end of deeply nested bracket constructions—runs of consecutive closing delimiters],
 
-            [$TS_(2 rArr 5)^0$],
+            [$cal(S)_(2 rArr 5)^0$],
             [3 positive],
             [
-              Joining punction/ words used to mark ranges or spans—especially between dates, seasons or numeric intervals
+              Joining punctuation and words marking ranges or spans—especially between dates, seasons, or numeric intervals
             ],
 
-            [$TS_(1 rArr 5)^0$],
+            [$cal(S)_(1 rArr 5)^0$],
             [1 positive],
             [
-              Intermediate “.” for proper name abbreviation (e.g. N.Y, Nov., J., M.D.)
+              Intermediate "." for proper name abbreviation (e.g. N.Y, Nov., J., M.D.)
             ],
-            [$TS_(1 rArr 2)^1$],
+            [$cal(S)_(1 rArr 2)^1$],
             [5 positive],
             [
-              "Relation-marking" tokens--small words that introduce a semantic slot or parameter (like "at, up, down", etc.)
+              "Relation-marking" tokens—small words that introduce a semantic slot or parameter (like "at, up, down", etc.)
             ],
 
           ),
